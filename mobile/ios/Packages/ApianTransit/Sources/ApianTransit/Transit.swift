@@ -146,6 +146,11 @@ public actor MVVClient {
         config.httpShouldSetCookies = false
         session = URLSession(configuration: config)
     }
+    /// Let an explicit widget refresh bypass the short display cache. Rapid repeated taps still coalesce.
+    public func invalidate(stop: Stop) {
+        guard let board = boards[stop], Date().timeIntervalSince(board.fetchedAt) >= 5 else { return }
+        boards[stop] = nil
+    }
     public func fetch(stop: Stop) async throws -> DepartureBoard {
         let now = Date()
         if let board = boards[stop], now.timeIntervalSince(board.fetchedAt) < 45 { return board }

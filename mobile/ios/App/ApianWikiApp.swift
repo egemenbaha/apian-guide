@@ -21,6 +21,8 @@ struct DeparturesScreen: View {
                     Picker("Durak", selection: $stop) {
                         ForEach(Stop.allCases) { Text($0.name).tag($0) }
                     }.pickerStyle(.menu)
+                        .accessibilityIdentifier("app.stop")
+                        .accessibilityValue(stop.name)
                 }
                 Section("Yakındaki seferler") {
                     if loading && board == nil { ProgressView("Seferler yükleniyor…") }

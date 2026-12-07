@@ -10,6 +10,7 @@
 		056A6B59EC5ABF56F960E2F3 /* ApianTransit in Frameworks */ = {isa = PBXBuildFile; productRef = 18C7D32E377888AAA2C29C98 /* ApianTransit */; };
 		24C6206537015C651C5EFC8A /* DeparturesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B295CC3B3A36F69ED175F6 /* DeparturesWidget.swift */; };
 		3C8337C01585F339040E5BC1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CD5DA9D22E13C9D2189F683E /* Assets.xcassets */; };
+		3F5E2C7ADB184D09C9851E63 /* WidgetHomeScreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F91F02BD7BC380D5DEA9AC7D /* WidgetHomeScreenTests.swift */; };
 		9EAFB7906B9ED7256CDAA194 /* DeparturesWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 37EF8B777EC16A196104F158 /* DeparturesWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F62D13FF37295D203B505E8F /* ApianWikiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBDCC0D6090A2818A6C78CF0 /* ApianWikiApp.swift */; };
 		FD4B76CBDDA1A6A5840DE8F2 /* ApianTransit in Frameworks */ = {isa = PBXBuildFile; productRef = 07C07B017036A058699E224D /* ApianTransit */; };
@@ -22,6 +23,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = AD60063642550092530C4752;
 			remoteInfo = DeparturesWidget;
+		};
+		DF0352E253750DD0F27CC978 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 99E84F74B96F76CEFEB16618 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C24D3EE003C7AA866B8BCE4E;
+			remoteInfo = ApianWiki;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -40,6 +48,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0DFE1A56F9E1B331D8BC6D2F /* WidgetUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WidgetUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1660DAAE66B36BA80AAC3436 /* ApianTransit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ApianTransit; path = Packages/ApianTransit; sourceTree = SOURCE_ROOT; };
 		25B295CC3B3A36F69ED175F6 /* DeparturesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeparturesWidget.swift; sourceTree = "<group>"; };
 		37EF8B777EC16A196104F158 /* DeparturesWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DeparturesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -47,6 +56,7 @@
 		CBE914BD3AADD1AA9148C7DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CD5DA9D22E13C9D2189F683E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		ECF63751E6C2A102420AC1F2 /* ApianWiki.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ApianWiki.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F91F02BD7BC380D5DEA9AC7D /* WidgetHomeScreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetHomeScreenTests.swift; sourceTree = "<group>"; };
 		FBDCC0D6090A2818A6C78CF0 /* ApianWikiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApianWikiApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -70,11 +80,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		14C6C812117C38524D5122FD /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				F91F02BD7BC380D5DEA9AC7D /* WidgetHomeScreenTests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
 		3E487C82E11F2F83AD54042D /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				ECF63751E6C2A102420AC1F2 /* ApianWiki.app */,
 				37EF8B777EC16A196104F158 /* DeparturesWidget.appex */,
+				0DFE1A56F9E1B331D8BC6D2F /* WidgetUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -111,6 +130,7 @@
 			children = (
 				A8736370BDEDCA3E9E21FEAA /* App */,
 				82B71FD5EB87B1478EFE8BD9 /* Packages */,
+				14C6C812117C38524D5122FD /* UITests */,
 				90C119C9C083DD31E576A3F9 /* Widget */,
 				3E487C82E11F2F83AD54042D /* Products */,
 			);
@@ -119,6 +139,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		47CBB5911468E3CF94B8D0A8 /* WidgetUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 750B02261856A4424CA47EAC /* Build configuration list for PBXNativeTarget "WidgetUITests" */;
+			buildPhases = (
+				94D4060BFF4A312A28A0AF59 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				53C5B105034FD1B07C0098D8 /* PBXTargetDependency */,
+			);
+			name = WidgetUITests;
+			packageProductDependencies = (
+			);
+			productName = WidgetUITests;
+			productReference = 0DFE1A56F9E1B331D8BC6D2F /* WidgetUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		AD60063642550092530C4752 /* DeparturesWidget */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 05D3B6AC77AC1A93E5C9CE55 /* Build configuration list for PBXNativeTarget "DeparturesWidget" */;
@@ -169,6 +207,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					47CBB5911468E3CF94B8D0A8 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = C24D3EE003C7AA866B8BCE4E;
+					};
 					AD60063642550092530C4752 = {
 						ProvisioningStyle = Automatic;
 					};
@@ -196,6 +238,7 @@
 			targets = (
 				C24D3EE003C7AA866B8BCE4E /* ApianWiki */,
 				AD60063642550092530C4752 /* DeparturesWidget */,
+				47CBB5911468E3CF94B8D0A8 /* WidgetUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -228,6 +271,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		94D4060BFF4A312A28A0AF59 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F5E2C7ADB184D09C9851E63 /* WidgetHomeScreenTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -235,6 +286,11 @@
 			isa = PBXTargetDependency;
 			target = AD60063642550092530C4752 /* DeparturesWidget */;
 			targetProxy = 927DD172DBE7E3764F3374C5 /* PBXContainerItemProxy */;
+		};
+		53C5B105034FD1B07C0098D8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C24D3EE003C7AA866B8BCE4E /* ApianWiki */;
+			targetProxy = DF0352E253750DD0F27CC978 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -253,6 +309,40 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0F50E12EE847FABA21D0441D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = space.apianwiki.mobile.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ApianWiki;
+			};
+			name = Release;
+		};
+		1D895F6686CFF4FCC38BA185 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = space.apianwiki.mobile.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ApianWiki;
 			};
 			name = Debug;
 		};
@@ -458,6 +548,15 @@
 			buildConfigurations = (
 				4FD153C1F5614EBBAC630005 /* Debug */,
 				64A618CE62954E53D1097734 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		750B02261856A4424CA47EAC /* Build configuration list for PBXNativeTarget "WidgetUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D895F6686CFF4FCC38BA185 /* Debug */,
+				0F50E12EE847FABA21D0441D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

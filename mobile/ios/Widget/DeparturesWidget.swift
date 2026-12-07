@@ -12,6 +12,9 @@ enum WidgetStop: String, AppEnum {
     var stop: Stop {
         switch self { case .apian: return .apian; case .fritz: return .fritz; case .johanneskirchen: return .johanneskirchen }
     }
+    init(stop: Stop) {
+        switch stop { case .apian: self = .apian; case .fritz: self = .fritz; case .johanneskirchen: self = .johanneskirchen }
+    }
 }
 
 struct StopConfiguration: WidgetConfigurationIntent {
@@ -23,8 +26,12 @@ struct StopConfiguration: WidgetConfigurationIntent {
 struct RefreshDepartures: AppIntent {
     static var title: LocalizedStringResource = "Seferleri yenile"
     static var openAppWhenRun = false
+    @Parameter(title: "Durak", default: .apian) var stop: WidgetStop
+    init() {}
+    init(stop: Stop) { self.stop = WidgetStop(stop: stop) }
     func perform() async throws -> some IntentResult {
-        // WidgetKit reloads the interacting widget's timeline after this intent returns.
+        await MVVClient.shared.invalidate(stop: stop.stop)
+        // WidgetKit reloads this widget's timeline after the intent returns.
         return .result()
     }
 }
@@ -98,14 +105,15 @@ struct DeparturesView: View {
             HStack {
                 Image(systemName: "book.closed").foregroundStyle(.blue)
                 Text(entry.stop.name).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    .accessibilityIdentifier("widget.stop")
                 Spacer(minLength: 0)
-                Button(intent: RefreshDepartures()) { Image(systemName: "arrow.clockwise").font(.caption) }
-                    .buttonStyle(.plain).accessibilityLabel("Seferleri yenile")
+                Button(intent: RefreshDepartures(stop: entry.stop)) { Image(systemName: "arrow.clockwise").font(.caption) }
+                    .buttonStyle(.plain).accessibilityLabel("Seferleri yenile").accessibilityIdentifier("widget.refresh")
             }
             if let board = entry.board, !board.isExpired(at: entry.date) {
                 let rows = board.upcoming(at: entry.date)
                 if rows.isEmpty { Text("Sefer görünmüyor. Yenileyebilirsin.").font(.caption).foregroundStyle(.secondary) }
-                ForEach(rows.prefix(family == .systemSmall ? 2 : 3)) { departure in
+                ForEach(Array(rows.prefix(family == .systemSmall ? 2 : 3).enumerated()), id: \.element.id) { index, departure in
                     HStack(spacing: 8) {
                         Text(departure.line).font(.caption.bold()).foregroundStyle(.blue).frame(minWidth: 30, alignment: .leading)
                         VStack(alignment: .leading, spacing: 1) {
@@ -119,10 +127,15 @@ struct DeparturesView: View {
                                 .multilineTextAlignment(.trailing).minimumScaleFactor(0.65)
                         } else { Text("Şimdi").font(.caption2) }
                     }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("widget.departure.\(index)")
                 }
                 Spacer(minLength: 0)
                 Text(entry.preview ? "Önizleme" : "\(entry.failed ? "Bağlantı yok · " : board.isStale(at: entry.date) ? "Eski veri · " : "")\(TransitTime.clockLabel(board.fetchedAt))\(board.hasAlerts ? " · Uyarı var" : "")")
                     .font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1)
+                    .accessibilityIdentifier("widget.updated")
+                    .accessibilityLabel("Son güncelleme")
+                    .accessibilityValue(entry.preview ? "Önizleme" : updatedLabel(board.fetchedAt))
             } else {
                 Spacer(minLength: 0)
                 Text(entry.board == nil ? "Seferleri görmek için yenile." : "Veri eskidi. Yenile.").font(.caption).foregroundStyle(.secondary)
@@ -132,6 +145,12 @@ struct DeparturesView: View {
         }
         .containerBackground(.background, for: .widget)
         .widgetURL(entry.stop.deepLink)
+    }
+    private func updatedLabel(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "tr_TR"); formatter.timeZone = TransitTime.zone
+        formatter.dateFormat = "d MMMM HH:mm:ss"
+        return formatter.string(from: date) + " · Münih saati"
     }
 }
 

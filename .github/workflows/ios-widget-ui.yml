@@ -1,0 +1,66 @@
+name: iPhone Home Screen widget
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['mobile/ios/**', '.github/workflows/ios-widget-ui.yml']
+  pull_request:
+    paths: ['mobile/ios/**', '.github/workflows/ios-widget-ui.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ios-widget-ui-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  home-screen:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Choose an iPhone simulator
+        run: |
+          xcrun simctl list devices available --json > /tmp/apian-simulators.json
+          device=$(python3 -c 'import json; print(next(d["udid"] for runtime,devices in json.load(open("/tmp/apian-simulators.json"))["devices"].items() if "iOS" in runtime for d in devices if d["name"].startswith("iPhone")))')
+          echo "APIAN_SIMULATOR=$device" >> "$GITHUB_ENV"
+          xcodebuild -version
+      - name: Build home-screen UI tests
+        run: >-
+          xcodebuild build-for-testing -project mobile/ios/ApianWiki.xcodeproj
+          -scheme WidgetHomeScreenTests -configuration Debug
+          -destination "platform=iOS Simulator,id=$APIAN_SIMULATOR"
+          -derivedDataPath /tmp/apian-widget-ui CODE_SIGNING_ALLOWED=NO
+      - name: Boot iPhone simulator
+        timeout-minutes: 8
+        run: |
+          xcrun simctl boot "$APIAN_SIMULATOR"
+          xcrun simctl bootstatus "$APIAN_SIMULATOR" -b
+          xcrun simctl ui "$APIAN_SIMULATOR" appearance light
+      - name: Install, configure, refresh, and open the actual home-screen widget
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project mobile/ios/ApianWiki.xcodeproj \
+            -scheme WidgetHomeScreenTests -configuration Debug \
+            -destination "platform=iOS Simulator,id=$APIAN_SIMULATOR" \
+            -derivedDataPath /tmp/apian-widget-ui -resultBundlePath /tmp/apian-widget-home.xcresult \
+            -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 \
+            CODE_SIGNING_ALLOWED=NO | tee /tmp/apian-widget-home.log
+      - name: Export screenshots and diagnostics
+        if: always()
+        run: |
+          mkdir -p /tmp/apian-widget-evidence
+          cp /tmp/apian-simulators.json /tmp/apian-widget-evidence/
+          cp /tmp/apian-widget-home.log /tmp/apian-widget-evidence/ || true
+          xcrun simctl io "$APIAN_SIMULATOR" screenshot /tmp/apian-widget-evidence/final-home-screen.png || true
+          if [ -d /tmp/apian-widget-home.xcresult ]; then
+            xcrun xcresulttool export attachments --path /tmp/apian-widget-home.xcresult --output-path /tmp/apian-widget-evidence/attachments
+            ditto -c -k --sequesterRsrc --keepParent /tmp/apian-widget-home.xcresult /tmp/apian-widget-evidence/apian-widget-home.xcresult.zip
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: iphone-home-screen-widget
+          path: /tmp/apian-widget-evidence
+          retention-days: 14

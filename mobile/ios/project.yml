@@ -51,6 +51,17 @@ targets:
         CFBundleDisplayName: Apian Seferler
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  WidgetUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: ApianWiki
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: space.apianwiki.mobile.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ApianWiki
 schemes:
   ApianWiki:
     build:
@@ -61,3 +72,12 @@ schemes:
       config: Debug
     archive:
       config: Release
+  WidgetHomeScreenTests:
+    build:
+      targets:
+        ApianWiki: all
+        DeparturesWidget: all
+        WidgetUITests: [test]
+    test:
+      config: Debug
+      targets: [WidgetUITests]
