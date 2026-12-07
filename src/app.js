@@ -10,6 +10,8 @@ import { mountSearch } from './search-ui.js';
 import { renderHolidayCalendar, berlinDate, shiftMonth } from './holidays.js';
 import { startAnalytics } from './analytics.js';
 import { currencyWidget, mountCurrency } from './currency.js';
+import { weatherWidget, mountWeather } from './weather.js';
+import { departuresWidget, mountDepartures } from './departures.js';
 const analytics = startAnalytics(umamiWebsiteId);
 const memorial = document.querySelector('.memorial-banner');
 if (memorial) {
@@ -47,6 +49,7 @@ function home() {
   document.title = 'Apian Wiki — Apian’da yaşam rehberi';
   content.innerHTML = `<h1>Ana sayfa</h1>${tabs('Ana sayfa')}<p class="site-subtitle">Apian Wiki, Apian’da yaşam rehberi.</p>
   <section class="welcome" aria-labelledby="welcome-title"><h2 id="welcome-title"><strong>Apian Wiki</strong>’ye hoş geldiniz</h2><p>Apian sakinleri ve yeni taşınacak Türk öğrenciler için bilgi rehberi.</p><p class="welcome-meta">Apian 1 · Apian 2 · <a href="#konular">${topics.length} konu başlığı</a> · <a href="#acik-sorular">Açık sorular ve öneriler</a></p></section>
+  <section class="local-tools" aria-label="Hava durumu ve yakındaki seferler">${weatherWidget()}${departuresWidget()}</section>
   ${renderHolidayCalendar()}
   ${currencyWidget({ compact: true })}
   <section id="konular" class="directory"><h2>Rehber konuları</h2><div class="portal-grid">${groups.map(group => `<section class="topic-group" data-group="${escapeHtml(group)}"><h3>${group}</h3><ul>${topics.filter(topic => topic.group === group).map(card).join('')}</ul></section>`).join('')}</div></section>
@@ -111,6 +114,7 @@ function article(topic) {
   content.innerHTML = `<h1>${topic.title}</h1>${tabs('Konu')}<p class="site-subtitle">Apian Wiki, Apian’da yaşam rehberi.</p><p class="article-subtitle">${topic.group} / Sık sorulan sorular</p><nav class="article-toc" aria-label="Bu sayfada"><h2>İçindekiler</h2><ol>${topic.sections.map((section, i) => `<li><a href="#${topic.id}/${anchors[i]}">${section}</a></li>`).join('')}</ol></nav>${topic.checklist ? checklistToolbar() : ''}<div class="article-sections">${topic.sections.map((section, i) => `<section id="${anchors[i]}" class="empty-section"><h2>${section}</h2>${renderSection(topic, i)}</section>`).join('')}</div><nav class="article-pagination" aria-label="Diğer konular">${index > 0 ? `<a href="#${topics[index - 1].id}">← ${topics[index - 1].title}</a>` : '<a href="#">← Ana sayfa</a>'}${index < topics.length - 1 ? `<a href="#${topics[index + 1].id}">${topics[index + 1].title} →</a>` : '<a href="#">Ana sayfa →</a>'}</nav>`;
 }
 let currentTopic;
+let disposeHomeTools = () => {};
 function render() {
   if (location.hash === '#abonelikler/bolum-2') {
     history.replaceState(history.state, '', '#abonelikler/soru-56');
@@ -120,9 +124,13 @@ function render() {
   const topic = topics.find(topic => topic.id === id);
   const route = topic?.id ?? 'home';
   if (currentTopic !== route) {
+    disposeHomeTools();
     topic ? article(topic) : home();
     if (topic?.checklist) mountChecklist(content);
     mountCurrency(content);
+    const disposeWeather = mountWeather(content);
+    const disposeDepartures = mountDepartures(content);
+    disposeHomeTools = () => { disposeWeather(); disposeDepartures(); };
     currentTopic = route;
     analytics?.view(topic);
     window.scrollTo(0, 0);

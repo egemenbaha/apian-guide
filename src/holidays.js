@@ -93,7 +93,28 @@ function regionFlags(region) {
   }).join(' ');
 }
 
+/** Munich shopping reminders use today's date, independently of the browsed calendar month. */
+export function shoppingReminder(today = berlinDate()) {
+  const supported = date => date >= '2026-01-01' && date <= calendarEnd;
+  if (!supported(today)) return null;
+  const nextDay = date => new Date(Date.parse(`${date}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  const isClosed = date => supported(date) && (new Date(`${date}T12:00:00Z`).getUTCDay() === 0
+    || holidays.some(event => event.region.includes('DE') && event.start <= date && event.end >= date));
+  if (isClosed(today)) return 'Bugün normal marketler kapalı. Açık alışveriş seçeneklerine göz atabilirsin.';
+  const tomorrow = nextDay(today);
+  if (today.endsWith('-12-24')) return 'Bugün Noel arifesi: normal marketler en geç 14.00’te kapanır. Noel alışverişini erkenden tamamla.';
+  if (isClosed(tomorrow)) {
+    let days = 1;
+    for (let day = nextDay(tomorrow); isClosed(day); day = nextDay(day)) days++;
+    return days > 1 ? `Yarından itibaren normal marketler ${days} gün üst üste kapalı. Alışverişini bugünden tamamla.`
+      : 'Yarın normal marketler kapalı. İhtiyaçlarını bugünden almayı unutma.';
+  }
+  if (tomorrow.endsWith('-12-24')) return 'Yarın Noel arifesi: normal marketler en geç 14.00’te kapanır. Alışverişini erkene alabilirsin.';
+  return null;
+}
+
 export function renderHolidayCalendar(today = berlinDate(), month = today.slice(0, 7)) {
+  const reminder = shoppingReminder(today);
   const days = monthDays(month);
   const upcoming = upcomingHolidays(today, 3);
   const events = [...holidays, ...shoppingNotes]
@@ -124,7 +145,9 @@ export function renderHolidayCalendar(today = berlinDate(), month = today.slice(
     ${!supported ? '<p>Bu ayın tatil verileri henüz eklenmedi. Güncel tarihler için resmî kaynaklara bakabilirsin.</p>' : events.length ? `<ul class="calendar-events" id="calendar-details" aria-live="polite" hidden>${events.map((event, index) => `<li id="calendar-event-${index}" data-event-start="${event.start}" data-event-end="${event.end}" hidden><span class="holiday-date">${escapeHtml(dateLabel(event.start))}${event.end !== event.start ? ` – ${escapeHtml(dateLabel(event.end))}` : ''}</span><div>${regionFlags(event.region)} <a href="${escapeHtml(event.source)}">${escapeHtml(event.title)}</a></div><p>${escapeHtml(event.note)}</p></li>`).join('')}</ul>` : '<p>Bu ay listelenen bir tatil veya anma günü yok.</p>'}
     <p class="holiday-footer"><a href="#tatiller">Alışveriş ve tatil rehberi</a> · <a href="${deSource}">Bavyera takvimi</a> · <a href="${trSource}">Türkiye resmî tatilleri</a></p>
     </div>
-    <aside class="holiday-upcoming" aria-labelledby="upcoming-title"><h3 id="upcoming-title">Yaklaşan 3 tatil</h3>
+    <aside class="holiday-upcoming" aria-labelledby="upcoming-title">
+    ${reminder ? `<p class="shopping-reminder"><strong>Alışveriş hatırlatması</strong><br>${escapeHtml(reminder)} <a href="#alisveris/soru-101">Açık seçenekler →</a></p>` : ''}
+    <h3 id="upcoming-title">Yaklaşan 3 tatil</h3>
     ${upcoming.length ? `<ol>${upcoming.map(event => `<li><span class="holiday-date">${escapeHtml(dateLabel(event.start))}${event.end !== event.start ? ` – ${escapeHtml(dateLabel(event.end))}` : ''}</span><div>${regionFlags(event.region)} <a href="${escapeHtml(event.source)}">${escapeHtml(event.title)}</a></div><p>${escapeHtml(event.note)}</p>${event.start <= today ? '<span class="holiday-date">Bugün / devam ediyor</span>' : ''}</li>`).join('')}</ol>` : '<p>Yeni dönem takvimi henüz eklenmedi.</p>'}
     </aside>
   </section>`;

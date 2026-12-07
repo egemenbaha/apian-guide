@@ -30,6 +30,17 @@ Ana sayfada takvimin altındaki kompakt widget ve `#doviz` konusundaki geniş g�
 
 Doğrulanmış kurlar bellekte beş dakika tutulur; eşzamanlı istekler birleştirilir. Kullanıcı **Kuru yenile** düğmesiyle yeniden veri alabilir. Ağ hatasında veya eksik/geçersiz veride örnek bir kur gösterilmez; yeniden deneme sunulur. Kur tarihi her sonuçta gösterilir; bu bir banka alış/satış teklifi değildir.
 
+## Hava durumu, seferler ve alışveriş hatırlatması
+
+Ana sayfada hoş geldiniz kutusunun altındaki küçük şerit, Apian çevresinin hava özetini ve açılır sefer panosunu içerir. Döviz çevirici takvimin altında kalır.
+
+- `src/weather.js`, sabit Apianstraße konumu için [Open-Meteo DWD ICON](https://open-meteo.com/en/docs/dwd-api) model tahminini alır. Konum izni istemez. Sıcaklık, hissedilen sıcaklık ve sonraki saatlerin ayrı ayrı yağış olasılıkları gösterilir. İki saatten eski veya geçersiz veri reddedilir; başarılı yanıtlar on dakika bellekte tutulur. Sayfa görünürken yenilenir, konudan çıkınca zamanlayıcı kaldırılır. [CC BY 4.0 atfı ve ücretsiz, ticari olmayan kullanım koşulları](https://open-meteo.com/en/terms) geçerlidir; kaynak bağlantıları widget içindedir.
+- `src/departures.js`, [MVV’nin resmî gömülebilir sefer panosunu](https://www.mvv-muenchen.de/service-hilfe/mvv-content-fuer-entwickler/baukasten-fuer-haltestellen-abfahrtsmonitore/) Apianstraße, Fritz-Meyer-Weg ve München Johanneskirchen için yükler. Hat seçimi her açılışta MVV’den alınır; değişebilen tarife kimlikleri sabitlenmez. Sonraki beş sefer ve MVV’nin sağladığı aksama bilgileri korunur. Saat, gecikme ve tarife ayrımını MVV yapar. Pano yalnız açılınca yüklenir, kapanınca veya sekme gizlenince kaldırılır. Üçüncü taraf betikleri `allow-scripts` ile sınırlı, ana sayfaya erişemeyen bir iframe içinde çalışır. Anahtar veya ek paket gerekmez.
+- Durak kimlikleri ve koordinat kaynağı: [Münchner Verkehrs- und Tarifverbund GmbH (MVV) açık durak listesi](https://www.mvv-muenchen.de/fileadmin/mediapool/developer/opendata/MVV_Haltestellen_Report_s26.csv), CC BY, erişim 7 Aralık 2026. Johanneskirchen için München kaydı `de:09162:720` kullanılır.
+- `src/holidays.js`, pazar / yerel tatil kapanışında, bir gün öncesinde ve Noel arifesinde takvime küçük bir alışveriş hatırlatması ekler. Hesap, görüntülenen aydan bağımsız olarak Berlin tarihini ve mevcut 2026–2027 Bavyera tatillerini kullanır; Türkiye’ye özel günler market kapanışı sayılmaz. Normal hafta içi günlerinde ek alan kaplamaz. [Bavyera kapanış düzeni](https://www.gesetze-bayern.de/Content/Document/BayLadSchlG-2) esas alınır; istisnalar için açık alışveriş seçeneklerine bağlantı verilir.
+
+Bu servisler doğrudan ziyaretçinin tarayıcısından çağrılır; sağlayıcılar isteğin IP adresini alabilir. Kullanıcının kesin konumu, rehberdeki aramaları veya döviz tutarı bu widget’lara gönderilmez. Bağlantı hatalarında yeniden deneme ve MVV bağlantısı görünür kalır; örnek sefer veya hava değeri gösterilmez.
+
 ## Ziyaret istatistikleri
 
 Umami Cloud'un ücretsiz Hobby planında ziyaretçi ve görüntüleme sayıları, en çok okunan konular, yönlendiren siteler, ülkeler ve cihazlar izlenebilir. Kurulum için:
