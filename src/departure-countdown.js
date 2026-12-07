@@ -35,7 +35,7 @@ export function departureCountdown(departure, now = Date.now()) {
   const timestamp = candidates[0];
   const remaining = timestamp - now;
   const minutes = Math.ceil(remaining / 60_000);
-  const duration = minutes > 60 ? `${Math.floor(minutes / 60)} sa${minutes % 60 ? ` ${minutes % 60} dk` : ''}` : `${minutes} dk`;
+  const duration = minutes >= 60 ? `${Math.floor(minutes / 60)} sa${minutes % 60 ? ` ${minutes % 60} dk` : ''}` : `${minutes} dk`;
   const label = remaining <= -60_000 ? 'Saat geçti' : minutes <= 0 ? 'Şimdi' : duration;
   return { label, minutes, timestamp, source: live !== null ? 'live' : 'planned' };
 }
