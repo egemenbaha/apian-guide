@@ -580,6 +580,8 @@ Aramada **tam adresini, bina numarasını, katı ve ne olduğunu** açıkça bel
 
 Rutin bir muayene için [yakındaki aile hekimlerine ve diş hekimlerine](https://apianwiki.space/#doktor-randevusu) bakabilirsin.
 
+Bölgedeki güncel tehlike uyarıları için [warnung.bund.de ve NINA kullanımına](https://apianwiki.space/#acil-yardim/soru-165) bakabilirsin.
+
 ### 105. Apian 2’de mutfağın ve açık rafın ölçüleri ne?
 
 **Mutfak genişliği: 90 cm.**
@@ -1142,6 +1144,16 @@ Kimlik/pasaport veya oturum belgeni hazırla. İlk kez üniversiteye başlayacak
 **Her dönem güncel öğrenci belgeni (Immatrikulationsbescheinigung) yükle:** kış dönemi için **1 Kasım**, yaz dönemi için **1 Mayıs** son tarih. Bunlar yeni başvuru başlangıçlarından farklı. Belge yüklenmezse başvuru pasifleşiyor. [Öğrenci belgesi yükleme](https://www.studierendenwerk-muenchen-oberbayern.de/wohnheime/mein-account/immatrikulation/) · [Resmî süreç ve tarihler](https://www.studierendenwerk-muenchen-oberbayern.de/wohnheime/bewerbung/bewerbungsprozess/)
 
 Yer teklifi genellikle kira başlangıcından **3–8 hafta önce e-postayla** geliyor; spam klasörünü de kontrol et. **Kesin teklifi (Festanschreiben) belirtilen sürede kabul etmezsen başvurun siliniyor; yeniden başvuruda bekleme baştan başlıyor.** Hızlı toplu tekliflerde (**Schnellanschreiben**) ise yanıt vermemek sıranı kaybettirmiyor. [Teklif zamanı](https://www.studierendenwerk-muenchen-oberbayern.de/wohnheime/bewerbung/) · [Kabul ve süreyi kaçırma kuralları](https://www.studierendenwerk-muenchen-oberbayern.de/wohnheime/bewerbung/bewerbungsprozess/)
+
+### 165. warnung.bund.de ve NINA ile Unterföhring ve Münih uyarılarını nasıl takip edebilirim?
+
+[warnung.bund.de](https://warnung.bund.de/), Almanya’nın sivil koruma kurumu **BBK’nin resmî uyarı portalı.** Büyük yangın, tehlikeli madde yayılması, polis duyuruları, şiddetli hava olayları ve sel uyarılarını buradan takip edebilirsin.
+
+**Apian için:** Sitede **“Zu den Warnungen”** bölümünü açıp yer filtresinden **Unterföhring** seç; şehirdeki uyarılar için **München** de ekleyebilirsin. Uyarının hangi bölgeyi kapsadığına, güncelleme saatine ve yetkililerin ne yapmanı istediğine bak. **“Entwarnung”**, ilgili uyarının kaldırıldığını belirtir. [Güncel uyarıları aç](https://warnung.bund.de/meldungen)
+
+**Telefona bildirim almak için:** Ücretsiz **NINA** uygulamasında Unterföhring ve München’i takip edeceğin yerlere ekle; uygulama bildirimlerine izin ver. Uygulama Android ve iPhone’da kullanılabiliyor. [BBK’nin NINA bilgileri ve indirme bağlantıları](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html)
+
+**Acil yardım gerekiyorsa:** Uyarı gelmesini bekleme; hayati tehlike veya yangında **112**, acil polis müdahalesinde **110**. [Acil yardım numaraları](https://apianwiki.space/#acil-yardim/soru-104)
 
 <a id="acik-sorular"></a>
 
