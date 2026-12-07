@@ -7,7 +7,14 @@ export const stops = [
   { id: 'de:09162:720', name: 'Johanneskirchen Bahnhof', fullName: 'München, Johanneskirchen' },
 ];
 const mvv = 'https://www.mvv-muenchen.de';
+const themeProperties = ['--bg', '--ink', '--muted', '--link', '--border', '--subtle', '--panel'];
 let selectedStop = stops[0].id;
+
+function monitorTheme() {
+  const styles = getComputedStyle(document.documentElement);
+  return { colors: Object.fromEntries(themeProperties.map(name => [name, styles.getPropertyValue(name).trim()])),
+    scheme: document.documentElement.dataset.color === 'dark' ? 'dark' : 'light' };
+}
 
 /** Build the official MVV monitor configuration from the currently available lines. */
 export function monitorConfiguration(id, data) {
@@ -17,7 +24,7 @@ export function monitorConfiguration(id, data) {
       .every(key => typeof line[key] === 'string' && line[key].length <= 500))) throw new Error('Invalid MVV lines');
   return {
     language: { departure: 'Kalkış', trainStops: 'Duraklar', direction: 'Yön', footerNote: '© Copyright',
-      footerText: 'Weitere Fahrplanauskünfte unter www.mvv-auskunft.de oder mit der MVV-App',
+      footerText: 'MVV · DEFAS Bayern',
       headerText: 'Seferler, ', language: 'de', line: 'Hat', live: 'Canlı', stop: 'Durak', track: 'Peron' },
     isFullscreen: false, maxResults: 5, fetchIntervalInMinutes: 2, showNotification: true,
     stations: [{ station: { id: stop.id, name: stop.fullName, anyType: 'stop' },
@@ -29,24 +36,11 @@ function monitorDocument(configuration) {
   // The builder uses base64 JSON. ASCII escapes preserve Turkish/German names through atob.
   const encoded = btoa(JSON.stringify(configuration).replace(/[^\x00-\x7F]/g,
     char => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`));
-  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MVV sefer panosu</title><style>
-    body{margin:0;color:#202122;background:white;font:14px Arial,sans-serif}
-    #apian-mvv .mvv-monitor-container{min-width:0;width:100%}
-    #apian-mvv .mvv-monitor-departures{height:auto;min-height:180px;padding:8px!important}
-    #apian-mvv .mvv-monitor-header{height:48px;line-height:48px}
-    #apian-mvv .mvv-monitor-header h3{font-size:16px;line-height:48px;color:#202122}
-    #apian-mvv .mvv-monitor-header img{height:48px;padding:6px}
-    #apian-mvv .mvv-monitor-subheader{height:auto;min-height:30px;line-height:1.5;padding:6px!important}
-    #apian-mvv .mvv-monitor-subheader p{margin:0;white-space:normal}
-    #apian-mvv table{font-size:12px;line-height:1.4}
-    #apian-mvv th,#apian-mvv td{padding:6px 2px;white-space:normal;overflow-wrap:anywhere}
-    #apian-mvv .departure-fake-icon p{white-space:nowrap;margin:0}
-    #apian-mvv .mvv-monitor-footer-content{line-height:1.5;padding:8px!important}
-    #apian-mvv .mvv-monitor-footer-content p{color:#202122}
-    #apian-mvv .mvv-monitor-copyright-tooltip{min-width:0;max-width:100%}
-    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-    </style><body id="apian-mvv"><div class="mvv-departure-monitor" monitor-configuration="${encoded}"></div>
+  const theme = monitorTheme();
+  const appearance = Object.entries(theme.colors).map(([name, value]) => `${name}:${value}`).join(';');
+  return `<!doctype html><html lang="tr" data-color="${theme.scheme}" style="${escapeHtml(appearance)};color-scheme:${theme.scheme}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MVV sefer panosu</title><link rel="stylesheet" href="${new URL('./departures.css', import.meta.url).href}">
+    <body id="apian-mvv"><div class="mvv-departure-monitor" monitor-configuration="${encoded}"></div>
     <script>
     // MVV's missing-icon fallback shows asset IDs (920S8 / 20205); use its own line numbers.
     const config = JSON.parse(atob(document.querySelector('[monitor-configuration]').getAttribute('monitor-configuration')));
@@ -57,6 +51,17 @@ function monitorDocument(configuration) {
         if (label && label !== element.textContent) element.textContent = label;
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('message', event => {
+      if (event.source !== parent || event.data?.type !== 'apian-monitor-theme') return;
+      for (const name of ${JSON.stringify(themeProperties)}) {
+        const value = event.data.theme?.colors?.[name];
+        if (typeof value === 'string' && CSS.supports('color', value)) document.documentElement.style.setProperty(name, value);
+      }
+      document.documentElement.style.colorScheme = event.data.theme?.scheme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.color = document.documentElement.style.colorScheme;
+    });
+    // Measure content, not the iframe viewport, so it can shrink as well as grow.
+    new ResizeObserver(() => parent.postMessage({ type: 'apian-monitor-size', height: Math.ceil(document.body.getBoundingClientRect().height) }, '*')).observe(document.body);
     <\/script>
     <script src="${mvv}/fileadmin/mediapool/mvv-monitor/mvv-monitor.min.js"><\/script></body></html>`;
 }
@@ -64,10 +69,9 @@ function monitorDocument(configuration) {
 export function departuresWidget() {
   const stop = stops.find(stop => stop.id === selectedStop);
   return `<details class="local-departures"><summary><span>Yakındaki seferler</span><strong data-stop-summary>${escapeHtml(stop.name)}</strong></summary>
-    <div class="local-details"><label for="departure-stop">Durak</label><select id="departure-stop">${stops.map(item => `<option value="${item.id}"${item.id === stop.id ? ' selected' : ''}>${escapeHtml(item.name)}</option>`).join('')}</select>
-    <p data-departure-status aria-live="polite"></p><div data-departure-frame></div>
-    <div class="local-footer"><a href="https://efa.mvv-muenchen.de/" target="_blank" rel="noopener noreferrer">MVV’de sefer ara ↗</a><button type="button" data-departure-refresh>Yenile</button></div>
-    <p class="local-source">MVV sefer panosu · Canlı sütunu varsa gecikme bilgisi, diğer saatler tarifedir.</p></div></details>`;
+    <div class="local-details"><div class="departure-controls"><label class="sr-only" for="departure-stop">Durak</label><select id="departure-stop">${stops.map(item => `<option value="${item.id}"${item.id === stop.id ? ' selected' : ''}>${escapeHtml(item.name)}</option>`).join('')}</select><button type="button" data-departure-refresh aria-label="Seferleri yenile" title="Seferleri yenile">↻</button></div>
+    <p data-departure-status aria-live="polite" hidden></p><div data-departure-frame></div>
+    <p class="departure-source"><a href="https://efa.mvv-muenchen.de/" target="_blank" rel="noopener noreferrer">MVV ↗</a><span>Canlı: güncel tahmin · Kalkış: tarife</span></p></div></details>`;
 }
 
 /** Load the official monitor only while expanded and visible; isolate its scripts in a sandbox. */
@@ -79,6 +83,20 @@ export function mountDepartures(root) {
   const status = widget.querySelector('[data-departure-status]');
   const button = widget.querySelector('[data-departure-refresh]');
   let controller, active = true;
+  function resizeMonitor(event) {
+    const frame = container.querySelector('iframe');
+    if (!active || !frame || event.source !== frame.contentWindow || event.data?.type !== 'apian-monitor-size') return;
+    const height = event.data.height;
+    if (typeof height === 'number' && Number.isFinite(height) && height > 0) {
+      frame.style.height = `${Math.max(120, Math.min(600, Math.ceil(height)))}px`;
+    }
+  }
+  function syncTheme() {
+    container.querySelector('iframe')?.contentWindow.postMessage({ type: 'apian-monitor-theme', theme: monitorTheme() }, '*');
+  }
+  const themeObserver = new MutationObserver(syncTheme);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-color'] });
+  window.addEventListener('message', resizeMonitor);
   function stop() {
     controller?.abort();
     container.replaceChildren();
@@ -92,6 +110,7 @@ export function mountDepartures(root) {
     controller = new AbortController();
     const request = controller;
     button.disabled = true;
+    status.hidden = false;
     status.textContent = 'MVV panosu yükleniyor…';
     try {
       const response = await fetch(`${mvv}/?eID=departuresFinder&action=available_lines&stop_id=${encodeURIComponent(selectedStop)}`, {
@@ -105,8 +124,10 @@ export function mountDepartures(root) {
       frame.setAttribute('sandbox', 'allow-scripts');
       frame.referrerPolicy = 'no-referrer';
       frame.srcdoc = monitorDocument(configuration);
+      frame.addEventListener('load', syncTheme, { once: true });
       container.append(frame);
-      status.textContent = 'Her iki yön · MVV sefer panosu';
+      status.textContent = '';
+      status.hidden = true;
     } catch {
       if (active && !request.signal.aborted) status.textContent = 'Pano yüklenemedi. Yenileyebilir veya MVV’de sefer arayabilirsin.';
     } finally { if (active && controller === request) button.disabled = false; }
@@ -118,6 +139,8 @@ export function mountDepartures(root) {
   return () => {
     active = false;
     stop();
+    themeObserver.disconnect();
+    window.removeEventListener('message', resizeMonitor);
     document.removeEventListener('visibilitychange', update);
     widget.removeEventListener('toggle', update);
     select.removeEventListener('change', update);

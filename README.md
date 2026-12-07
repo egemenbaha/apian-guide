@@ -41,6 +41,8 @@ Ana sayfada hoş geldiniz kutusunun altındaki küçük şerit, Apian çevresini
 
 Bu servisler doğrudan ziyaretçinin tarayıcısından çağrılır; sağlayıcılar isteğin IP adresini alabilir. Kullanıcının kesin konumu, rehberdeki aramaları veya döviz tutarı bu widget’lara gönderilmez. Bağlantı hatalarında yeniden deneme ve MVV bağlantısı görünür kalır; örnek sefer veya hava değeri gösterilmez.
 
+Sefer panosunun görünümü `src/departures.css` ile wikiye uyarlanır. Renkler ana sayfanın tema değişkenlerinden alınır; açık/koyu mod değişikliği veri yeniden yüklenmeden uygulanır. Durak seçimi ve yenileme aynı satırdadır. Pano yüksekliği içerikle birlikte değişir; boyut iletileri yalnız mevcut iframe’den kabul edilir ve sınırlandırılır. Beş sefer, peron, tarife/canlı saat ayrımı, aksama uyarıları ve MVV telif görünümü korunur.
+
 ## Ziyaret istatistikleri
 
 Umami Cloud'un ücretsiz Hobby planında ziyaretçi ve görüntüleme sayıları, en çok okunan konular, yönlendiren siteler, ülkeler ve cihazlar izlenebilir. Kurulum için:

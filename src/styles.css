@@ -9,7 +9,9 @@
 .local-details select,.local-details button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:2px;min-height:44px;padding:6px 10px}
 .local-details select{width:100%;margin:4px 0 6px}.local-details button:disabled{opacity:.6}
 .local-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.local-footer span{color:var(--muted)}
-.local-source{color:var(--muted)}.local-details iframe{display:block;border:1px solid var(--subtle);width:100%;height:420px;background:white}
+.local-source{color:var(--muted)}.local-details iframe{display:block;border:0;width:100%;height:260px;background:var(--bg)}
+.departure-controls{display:flex;gap:8px;align-items:center;margin-bottom:8px}.departure-controls select{flex:1;min-width:0;margin:0}.departure-controls button{flex:0 0 44px;font-size:21px;padding:0}
+.departure-source{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;color:var(--muted);padding-top:4px}.local-details .departure-source{font-size:11px;margin:4px 0 0}
 .weather-hours{display:flex;list-style:none;padding:0;gap:12px;margin:6px 0}.weather-hours li{flex:1;background:var(--bg);border:1px solid var(--subtle);padding:6px 10px}.weather-hours span,.weather-hours strong{display:block}
 .shopping-reminder{padding:8px 10px;border-left:3px solid var(--link);background:var(--panel)}
 @media(max-width:400px){.local-tools summary{padding:8px;font-size:12px}.local-details{padding:0 8px 8px}.local-footer{gap:8px}.weather-hours{gap:6px}.weather-hours li{padding:6px}}

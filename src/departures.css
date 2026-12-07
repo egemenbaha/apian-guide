@@ -1,0 +1,35 @@
+/* The MVV monitor keeps its data, disruption notices and copyright view.
+   Only its presentation is adapted to the surrounding wiki. */
+:root{--delay:#b32424}:root[data-color="dark"]{--delay:#ffaaa5}
+body{margin:0;color:var(--ink);background:var(--bg);font:13px Arial,Helvetica,sans-serif}
+#apian-mvv .mvv-monitor-container{min-width:0;width:100%;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif!important}
+#apian-mvv .mvv-monitor-header{height:28px;line-height:28px;background:var(--panel);padding:0 6px!important}
+#apian-mvv .mvv-monitor-header h3{font:12px/28px Arial,Helvetica,sans-serif!important;color:var(--muted);margin:0}
+#apian-mvv .mvv-monitor-header img{height:28px;padding:4px;right:6px}
+/* The stop is already named by the selector and the iframe's accessible title. */
+#apian-mvv .mvv-monitor-subheader{display:none}
+#apian-mvv .fake-load-bar{display:none}
+#apian-mvv .mvv-monitor-load-bar{height:2px;background:var(--subtle)}
+#apian-mvv .mvv-monitor-departures{height:auto;min-height:0;padding:0 6px!important;border:0;background:var(--bg)}
+#apian-mvv table{font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
+#apian-mvv thead{height:auto;border-bottom:1px solid var(--border)}
+#apian-mvv tbody:before{display:none}
+#apian-mvv tr{border-top:1px solid var(--subtle)}
+#apian-mvv th,#apian-mvv td{padding:6px 3px!important;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+#apian-mvv th:nth-child(n+3),#apian-mvv td:nth-child(n+3){white-space:nowrap;overflow-wrap:normal}
+#apian-mvv th{color:var(--muted);font-size:11px}
+#apian-mvv td b{font-weight:400}
+#apian-mvv td:last-child b{font-weight:600}
+#apian-mvv td[style*="color: green"]{color:var(--ink)!important}
+#apian-mvv td[style*="color: red"]{color:var(--delay)!important}
+#apian-mvv .departure-fake-icon{width:3em!important}
+#apian-mvv .departure-fake-icon p{white-space:nowrap;margin:0;font:600 12px/1.5 Arial,sans-serif!important}
+#apian-mvv img.departure-service-icon{width:2.6em!important;padding-bottom:0}
+#apian-mvv .mvv-monitor-footer-content{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;line-height:1.4;padding:4px 6px!important;background:var(--panel);border-top:1px solid var(--subtle)}
+#apian-mvv .mvv-monitor-footer-content p{color:var(--muted);font-size:11px;float:none!important}
+#apian-mvv .mvv-monitor-copyright{font-size:12px;color:var(--ink);background:var(--bg)}
+#apian-mvv .mvv-monitor-copyright-tooltip{min-width:0;max-width:100%}
+#apian-mvv .mvv-monitor-notifications{background:var(--panel);color:var(--ink);border-top:1px solid var(--subtle)}
+#apian-mvv .mvv-monitor-notification{color:var(--ink)}
+@media(max-width:300px){#apian-mvv table{font-size:12px}#apian-mvv th,#apian-mvv td{padding:6px 2px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
