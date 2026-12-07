@@ -1,0 +1,486 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		056A6B59EC5ABF56F960E2F3 /* ApianTransit in Frameworks */ = {isa = PBXBuildFile; productRef = 18C7D32E377888AAA2C29C98 /* ApianTransit */; };
+		24C6206537015C651C5EFC8A /* DeparturesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B295CC3B3A36F69ED175F6 /* DeparturesWidget.swift */; };
+		3C8337C01585F339040E5BC1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CD5DA9D22E13C9D2189F683E /* Assets.xcassets */; };
+		9EAFB7906B9ED7256CDAA194 /* DeparturesWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 37EF8B777EC16A196104F158 /* DeparturesWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F62D13FF37295D203B505E8F /* ApianWikiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBDCC0D6090A2818A6C78CF0 /* ApianWikiApp.swift */; };
+		FD4B76CBDDA1A6A5840DE8F2 /* ApianTransit in Frameworks */ = {isa = PBXBuildFile; productRef = 07C07B017036A058699E224D /* ApianTransit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		927DD172DBE7E3764F3374C5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 99E84F74B96F76CEFEB16618 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD60063642550092530C4752;
+			remoteInfo = DeparturesWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		98898F76497F8CD083E06E4F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				9EAFB7906B9ED7256CDAA194 /* DeparturesWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1660DAAE66B36BA80AAC3436 /* ApianTransit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ApianTransit; path = Packages/ApianTransit; sourceTree = SOURCE_ROOT; };
+		25B295CC3B3A36F69ED175F6 /* DeparturesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeparturesWidget.swift; sourceTree = "<group>"; };
+		37EF8B777EC16A196104F158 /* DeparturesWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DeparturesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9564E1AC3FE7DAC249AF6105 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CBE914BD3AADD1AA9148C7DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CD5DA9D22E13C9D2189F683E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ECF63751E6C2A102420AC1F2 /* ApianWiki.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ApianWiki.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FBDCC0D6090A2818A6C78CF0 /* ApianWikiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApianWikiApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5A4B7AEC8FB1E1869F00F859 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				056A6B59EC5ABF56F960E2F3 /* ApianTransit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		65D7F7C0E660C37B47B6C30D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD4B76CBDDA1A6A5840DE8F2 /* ApianTransit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3E487C82E11F2F83AD54042D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ECF63751E6C2A102420AC1F2 /* ApianWiki.app */,
+				37EF8B777EC16A196104F158 /* DeparturesWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		82B71FD5EB87B1478EFE8BD9 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				1660DAAE66B36BA80AAC3436 /* ApianTransit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		90C119C9C083DD31E576A3F9 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				25B295CC3B3A36F69ED175F6 /* DeparturesWidget.swift */,
+				9564E1AC3FE7DAC249AF6105 /* Info.plist */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		A8736370BDEDCA3E9E21FEAA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FBDCC0D6090A2818A6C78CF0 /* ApianWikiApp.swift */,
+				CD5DA9D22E13C9D2189F683E /* Assets.xcassets */,
+				CBE914BD3AADD1AA9148C7DC /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B5856E76B03856180A57FD95 = {
+			isa = PBXGroup;
+			children = (
+				A8736370BDEDCA3E9E21FEAA /* App */,
+				82B71FD5EB87B1478EFE8BD9 /* Packages */,
+				90C119C9C083DD31E576A3F9 /* Widget */,
+				3E487C82E11F2F83AD54042D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AD60063642550092530C4752 /* DeparturesWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05D3B6AC77AC1A93E5C9CE55 /* Build configuration list for PBXNativeTarget "DeparturesWidget" */;
+			buildPhases = (
+				63B79FB8BC43EC1EE8A22B0D /* Sources */,
+				5A4B7AEC8FB1E1869F00F859 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DeparturesWidget;
+			packageProductDependencies = (
+				18C7D32E377888AAA2C29C98 /* ApianTransit */,
+			);
+			productName = DeparturesWidget;
+			productReference = 37EF8B777EC16A196104F158 /* DeparturesWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C24D3EE003C7AA866B8BCE4E /* ApianWiki */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 727A9504EEFF7BD3CA2BBA5B /* Build configuration list for PBXNativeTarget "ApianWiki" */;
+			buildPhases = (
+				421908622F40BB93BD6EC4E7 /* Sources */,
+				787A7162C23D5639DA8C0EB8 /* Resources */,
+				65D7F7C0E660C37B47B6C30D /* Frameworks */,
+				98898F76497F8CD083E06E4F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4AD90A82DAFA7251FAB88CB2 /* PBXTargetDependency */,
+			);
+			name = ApianWiki;
+			packageProductDependencies = (
+				07C07B017036A058699E224D /* ApianTransit */,
+			);
+			productName = ApianWiki;
+			productReference = ECF63751E6C2A102420AC1F2 /* ApianWiki.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		99E84F74B96F76CEFEB16618 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AD60063642550092530C4752 = {
+						ProvisioningStyle = Automatic;
+					};
+					C24D3EE003C7AA866B8BCE4E = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2DA76E2F348E0CC055F1FF99 /* Build configuration list for PBXProject "ApianWiki" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B5856E76B03856180A57FD95;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1766FE4C0C07D622DA084408 /* XCLocalSwiftPackageReference "Packages/ApianTransit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3E487C82E11F2F83AD54042D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C24D3EE003C7AA866B8BCE4E /* ApianWiki */,
+				AD60063642550092530C4752 /* DeparturesWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		787A7162C23D5639DA8C0EB8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C8337C01585F339040E5BC1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		421908622F40BB93BD6EC4E7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F62D13FF37295D203B505E8F /* ApianWikiApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63B79FB8BC43EC1EE8A22B0D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24C6206537015C651C5EFC8A /* DeparturesWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4AD90A82DAFA7251FAB88CB2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD60063642550092530C4752 /* DeparturesWidget */;
+			targetProxy = 927DD172DBE7E3764F3374C5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06AC6B281123EDFF5B54FD4D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = space.apianwiki.mobile.departures;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4FD153C1F5614EBBAC630005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = space.apianwiki.mobile;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5113B1DEB8B64D175072C7A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		64A618CE62954E53D1097734 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = space.apianwiki.mobile;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A141F1D656506379CF1E9BBD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = space.apianwiki.mobile.departures;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DF93001FE90D3FE5A643F5AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		05D3B6AC77AC1A93E5C9CE55 /* Build configuration list for PBXNativeTarget "DeparturesWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06AC6B281123EDFF5B54FD4D /* Debug */,
+				A141F1D656506379CF1E9BBD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2DA76E2F348E0CC055F1FF99 /* Build configuration list for PBXProject "ApianWiki" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF93001FE90D3FE5A643F5AD /* Debug */,
+				5113B1DEB8B64D175072C7A4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		727A9504EEFF7BD3CA2BBA5B /* Build configuration list for PBXNativeTarget "ApianWiki" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FD153C1F5614EBBAC630005 /* Debug */,
+				64A618CE62954E53D1097734 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1766FE4C0C07D622DA084408 /* XCLocalSwiftPackageReference "Packages/ApianTransit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ApianTransit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		07C07B017036A058699E224D /* ApianTransit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ApianTransit;
+		};
+		18C7D32E377888AAA2C29C98 /* ApianTransit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ApianTransit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 99E84F74B96F76CEFEB16618 /* Project object */;
+}

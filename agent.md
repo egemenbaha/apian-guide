@@ -12,6 +12,7 @@ Always commit and push completed repository changes after the relevant checks pa
 
 | Task | Entry point |
 | --- | --- |
+| Native iPhone / Android departure widgets, build and installation | `mobile/README.md`, `mobile/ios/`, `mobile/android/`, `.github/workflows/mobile.yml` |
 | Forum enable/disable switch (currently disabled) | `src/features.json` |
 | Understand the project, source FAQ, and unresolved questions | `PROJECT_DESCRIPTION.md` |
 | Setup and content policy | `README.md` |

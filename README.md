@@ -45,6 +45,10 @@ Sefer panosunun görünümü `src/departures.css` ile wikiye uyarlanır. Renkler
 
 `src/departure-countdown.js`, saatlerin yanında kalan süreyi gösterir ve 15 saniyede bir günceller. 60 dakikanın altında dakika, 60 dakika ve üzerinde saat ve dakika kullanılır: `60 dk` yerine `1 sa`, `320 dk` yerine `5 sa 20 dk`, tam saatlerde `2 sa`. Canlı saat varsa onu, yoksa tarifeyi kullanır; ziyaretçinin saat diliminden bağımsız olarak tarihli Münih saatini hesaplar. Ayrı veri isteği yapmaz: panonun mevcut MVV yanıtını kopyalayarak satırı hat/yön/peron/saat bilgileriyle eşleştirir. Gece yarısını aşan gecikmeler hesaba katılır. Eşleşme belirsizse, saat geçersizse veya son başarılı yanıt üç dakikadan eskiyse sayaç gösterilmez. Saat değişimindeki belirsiz/var olmayan yerel saatler için tahminde bulunulmaz; asıl sefer saati görünür kalır. İframe kapatılınca sayaç da sonlanır.
 
+## iPhone ve Android ana ekran widget’ları
+
+`mobile/` altında gerçek WidgetKit ve Android AppWidget uygulamaları bulunur. Üç durak arasından seçim, sonraki seferler, sistemin çalıştırdığı sayaçlar ve elle yenileme desteklenir. Web sitesinin kısayolu veya PWA değildir. [Kurulum, derleme, veri kaynağı ve yenileme sınırları](mobile/README.md) ayrı belgelenmiştir. GitHub’daki **Native widgets** kontrolü Android deneme APK’sı ve iOS Simulator uygulaması üretir; iPhone’a kurulum ayrıca Xcode ile imzalama gerektirir.
+
 ## Ziyaret istatistikleri
 
 Umami Cloud'un ücretsiz Hobby planında ziyaretçi ve görüntüleme sayıları, en çok okunan konular, yönlendiren siteler, ülkeler ve cihazlar izlenebilir. Kurulum için:

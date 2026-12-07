@@ -28,3 +28,20 @@ __pycache__/
 # Generated FAQ content and local Vercel link
 src/faq-data.js
 .vercel/
+
+# Native mobile build output and signing (keep signing material off Git)
+.gradle/
+.kotlin/
+.build/
+.swiftpm/
+DerivedData/
+local.properties
+xcuserdata/
+*.xcuserstate
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.ipa
+*.apk
+*.aab

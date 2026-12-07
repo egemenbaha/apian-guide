@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Apian Wiki</string>
+    <string name="widget_description">Apianstraße, Fritz-Meyer-Weg ve Johanneskirchen seferleri.</string>
+    <string name="refresh">Seferleri yenile</string>
+    <string name="refresh_symbol" translatable="false">↻</string>
+    <string name="add_widget">Ana ekrana widget ekle</string>
+    <string name="open_mvv">MVV · seferler ve uyarılar</string>
+    <string name="open_wiki">Apian Wiki’yi aç</string>
+    <string name="save">Kaydet</string>
+    <string name="source">Apian Wiki · MVV / DEFAS</string>
+    <string name="data_age">Veri yaşı: </string>
+    <string name="timer_hint"> · −: saati geçti</string>
+</resources>

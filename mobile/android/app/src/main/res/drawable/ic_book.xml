@@ -1,0 +1,5 @@
+<!-- Original geometric book/check mark for the native app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#3366CC" android:pathData="M0,0h48v48h-48z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="@android:color/transparent" android:pathData="M24,36V16C20,12 15,12 8,14V33C15,31 20,32 24,36M24,16C28,12 33,12 40,14V33C33,31 28,32 24,36M29,22l4,4 7,-8" />
+</vector>

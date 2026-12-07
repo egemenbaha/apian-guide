@@ -1,0 +1,7 @@
+<resources>
+    <color name="background">#FFFFFF</color>
+    <color name="ink">#202122</color>
+    <color name="muted">#54595D</color>
+    <color name="accent">#3366CC</color>
+    <color name="border">#C8CCD1</color>
+</resources>
