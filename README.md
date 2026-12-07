@@ -26,7 +26,7 @@ Rehberin içerik kaynağı [PROJECT_DESCRIPTION.md](PROJECT_DESCRIPTION.md) dosy
 
 ## Döviz çevirici
 
-Ana sayfadaki widget ve `#doviz` konusu, EUR, TRY, USD, CHF ve GBP arasında hesaplama yapar. `src/currency.js`, Frankfurter v2'nin ECB kaynağından aynı tarihli kurları alır; tutar ve para birimi değişiklikleri tarayıcıda hesaplanır. Tutarlar API'ye gönderilmez. API anahtarı veya ek paket gerekmez.
+Ana sayfada takvimin altındaki kompakt widget ve `#doviz` konusundaki geniş görünüm, EUR, TRY, USD, CHF ve GBP arasında hesaplama yapar. `src/currency.js`, Frankfurter v2'nin ECB kaynağından aynı tarihli kurları alır; tutar ve para birimi değişiklikleri tarayıcıda hesaplanır. Tutarlar API'ye gönderilmez. API anahtarı veya ek paket gerekmez.
 
 Doğrulanmış kurlar bellekte beş dakika tutulur; eşzamanlı istekler birleştirilir. Kullanıcı **Kuru yenile** düğmesiyle yeniden veri alabilir. Ağ hatasında veya eksik/geçersiz veride örnek bir kur gösterilmez; yeniden deneme sunulur. Kur tarihi her sonuçta gösterilir; bu bir banka alış/satış teklifi değildir.
 

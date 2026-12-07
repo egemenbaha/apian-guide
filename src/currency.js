@@ -70,19 +70,19 @@ const money = (value, currency) => new Intl.NumberFormat('tr-TR', { style: 'curr
 const rateNumber = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 6 });
 const rateDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-/** Render the same accessible widget on the homepage and its guide page. */
-export function currencyWidget() {
-  const options = selected => currencies.map(([code, name]) => `<option value="${code}"${code === selected ? ' selected' : ''}>${code} · ${name}</option>`).join('');
-  return `<section class="currency-widget" aria-labelledby="currency-title">
+/** Render a compact homepage widget or the expanded guide version. */
+export function currencyWidget({ compact = false } = {}) {
+  const options = selected => currencies.map(([code, name]) => `<option value="${code}" aria-label="${code} · ${name}"${code === selected ? ' selected' : ''}>${compact ? (code === 'TRY' ? 'TL' : code) : `${code} · ${name}`}</option>`).join('');
+  return `<section class="currency-widget${compact ? ' currency-widget--compact' : ''}" aria-labelledby="currency-title">
     <div class="currency-heading"><h2 id="currency-title">Döviz çevirici</h2><a href="#doviz/soru-166">Kur hakkında</a></div>
     <form class="currency-form" novalidate>
       <label class="currency-amount" for="currency-amount">Tutar<input id="currency-amount" name="amount" type="text" inputmode="decimal" value="100" maxlength="24" autocomplete="off" aria-describedby="currency-input-hint currency-input-error"></label>
       <div class="currency-pair">
-        <label for="currency-from">Çevrilecek para<select id="currency-from" name="from">${options('EUR')}</select></label>
+        <label for="currency-from">${compact ? 'Kaynak' : 'Çevrilecek para'}<select id="currency-from" name="from">${options('EUR')}</select></label>
         <button type="button" class="currency-swap" aria-label="Para birimlerini değiştir" title="Para birimlerini değiştir">⇄</button>
-        <label for="currency-to">Hedef para<select id="currency-to" name="to">${options('TRY')}</select></label>
+        <label for="currency-to">${compact ? 'Hedef' : 'Hedef para'}<select id="currency-to" name="to">${options('TRY')}</select></label>
       </div>
-      <p class="currency-hint" id="currency-input-hint">Örnek tutar: 1.250,50 veya 1250.50</p>
+      <p class="currency-hint${compact ? ' sr-only' : ''}" id="currency-input-hint">Örnek tutar: 1.250,50 veya 1250.50</p>
       <p class="currency-error" id="currency-input-error" hidden>Geçerli, sıfır veya daha büyük bir tutar gir (en fazla 1 trilyon).</p>
       <div class="currency-result"><output id="currency-result" for="currency-amount currency-from currency-to" aria-live="polite" aria-atomic="true">Kur yükleniyor…</output><p data-currency-rate></p><p data-currency-date></p></div>
       <div class="currency-footer"><p>Referans kur; banka kuru ve komisyonlar farklı olabilir. <a href="https://frankfurter.dev/de/" rel="noopener noreferrer">Frankfurter</a> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener noreferrer">ECB</a></p><button type="button" class="currency-refresh" disabled>Kuru yenile</button></div>

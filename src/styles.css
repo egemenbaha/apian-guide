@@ -152,3 +152,10 @@ main{min-width:0}h1,h2{font-family:'Linux Libertine',Georgia,'Times New Roman',s
 .currency-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}.currency-footer p{font-size:12px;margin:0;color:var(--muted)}.currency-refresh{flex-shrink:0;padding:6px 12px;font-size:13px!important}
 @media(max-width:700px){.currency-form{grid-template-columns:1fr}.currency-widget{padding:12px}.currency-result output{font-size:21px}.currency-footer{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(max-width:380px){.currency-pair{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:5px}.currency-heading{align-items:flex-start}.currency-heading h2{font-size:21px}.currency-form select{font-size:13px;padding:7px 4px}}
+
+.currency-widget--compact{padding:10px 12px;margin:12px 0 18px}
+.currency-widget--compact .currency-heading{margin-bottom:6px;align-items:baseline}.currency-widget--compact .currency-heading h2{font-size:19px}.currency-widget--compact .currency-heading>a{font-size:12px}
+.currency-widget--compact .currency-form{grid-template-columns:minmax(70px,1fr) minmax(0,3fr);column-gap:8px;row-gap:6px}.currency-widget--compact .currency-form label{font-size:11px;gap:2px}.currency-widget--compact .currency-form input,.currency-widget--compact .currency-form select{padding:6px;font-size:14px}
+.currency-widget--compact .currency-pair{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:5px}
+.currency-widget--compact .currency-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border:0;padding:0;margin:0}.currency-widget--compact .currency-result output{font-size:18px}.currency-widget--compact .currency-result p{font-size:11px;margin:0}.currency-widget--compact [data-currency-rate]{display:none}
+.currency-widget--compact .currency-footer{flex-direction:row;align-items:center;gap:10px;margin:0}.currency-widget--compact .currency-footer p{font-size:11px}.currency-widget--compact .currency-refresh{padding:4px 8px;font-size:12px!important}
