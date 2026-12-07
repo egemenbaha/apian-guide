@@ -1,4 +1,5 @@
 import { escapeHtml } from './faq.js';
+import { departureCountdown, installDepartureCountdown } from './departure-countdown.js';
 
 // MVV official stop register: München / Unterföhring, not the namesake near Landshut.
 export const stops = [
@@ -42,6 +43,7 @@ function monitorDocument(configuration) {
     <title>MVV sefer panosu</title><link rel="stylesheet" href="${new URL('./departures.css', import.meta.url).href}">
     <body id="apian-mvv"><div class="mvv-departure-monitor" monitor-configuration="${encoded}"></div>
     <script>
+    (${installDepartureCountdown.toString()})(${departureCountdown.toString()});
     // MVV's missing-icon fallback shows asset IDs (920S8 / 20205); use its own line numbers.
     const config = JSON.parse(atob(document.querySelector('[monitor-configuration]').getAttribute('monitor-configuration')));
     const labels = new Map(config.stations[0].lines.map(line => [line.symbol.replace('.svg', ''), line.number]));

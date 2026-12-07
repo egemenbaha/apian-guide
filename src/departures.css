@@ -4,7 +4,8 @@
 body{margin:0;color:var(--ink);background:var(--bg);font:13px Arial,Helvetica,sans-serif}
 #apian-mvv .mvv-monitor-container{min-width:0;width:100%;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif!important}
 #apian-mvv .mvv-monitor-header{height:28px;line-height:28px;background:var(--panel);padding:0 6px!important}
-#apian-mvv .mvv-monitor-header h3{font:12px/28px Arial,Helvetica,sans-serif!important;color:var(--muted);margin:0}
+#apian-mvv .mvv-monitor-header h3{display:none}
+#apian-mvv .departure-clock{font:12px/28px Arial,Helvetica,sans-serif;color:var(--muted)}
 #apian-mvv .mvv-monitor-header img{height:28px;padding:4px;right:6px}
 /* The stop is already named by the selector and the iframe's accessible title. */
 #apian-mvv .mvv-monitor-subheader{display:none}
@@ -31,5 +32,7 @@ body{margin:0;color:var(--ink);background:var(--bg);font:13px Arial,Helvetica,sa
 #apian-mvv .mvv-monitor-copyright-tooltip{min-width:0;max-width:100%}
 #apian-mvv .mvv-monitor-notifications{background:var(--panel);color:var(--ink);border-top:1px solid var(--subtle)}
 #apian-mvv .mvv-monitor-notification{color:var(--ink)}
+#apian-mvv .departure-countdown{display:inline-block;margin-left:6px;color:var(--muted);font-size:11px;font-weight:400;line-height:1.3;white-space:nowrap}
+@media(max-width:520px){#apian-mvv .departure-countdown{display:block;margin:2px 0 0}}
 @media(max-width:300px){#apian-mvv table{font-size:12px}#apian-mvv th,#apian-mvv td{padding:6px 2px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
