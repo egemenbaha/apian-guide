@@ -24,6 +24,12 @@ Ana alan adı `apianwiki.space`, Vercel’deki `ApianS / apian-guide` projesinin
 
 Rehberin içerik kaynağı [PROJECT_DESCRIPTION.md](PROJECT_DESCRIPTION.md) dosyasıdır. Konu başlıkları ve soru eşlemeleri `src/topics.js` içinde tutulur. Üretilen FAQ verisi ve yayın çıktısı doğrudan düzenlenmez.
 
+## Döviz çevirici
+
+Ana sayfadaki widget ve `#doviz` konusu, EUR, TRY, USD, CHF ve GBP arasında hesaplama yapar. `src/currency.js`, Frankfurter v2'nin ECB kaynağından aynı tarihli kurları alır; tutar ve para birimi değişiklikleri tarayıcıda hesaplanır. Tutarlar API'ye gönderilmez. API anahtarı veya ek paket gerekmez.
+
+Doğrulanmış kurlar bellekte beş dakika tutulur; eşzamanlı istekler birleştirilir. Kullanıcı **Kuru yenile** düğmesiyle yeniden veri alabilir. Ağ hatasında veya eksik/geçersiz veride örnek bir kur gösterilmez; yeniden deneme sunulur. Kur tarihi her sonuçta gösterilir; bu bir banka alış/satış teklifi değildir.
+
 ## Ziyaret istatistikleri
 
 Umami Cloud'un ücretsiz Hobby planında ziyaretçi ve görüntüleme sayıları, en çok okunan konular, yönlendiren siteler, ülkeler ve cihazlar izlenebilir. Kurulum için:

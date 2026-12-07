@@ -140,3 +140,15 @@ main{min-width:0}h1,h2{font-family:'Linux Libertine',Georgia,'Times New Roman',s
 
 .holiday-region{display:inline-block;border:0;padding:0;font-size:17px;line-height:1.2;vertical-align:baseline}
 @media(max-width:700px){.calendar-panel{justify-self:center}.holiday-upcoming{width:320px;max-width:100%;justify-self:center}}
+
+/* Shared homepage and guide currency widget. */
+.currency-widget{border:1px solid var(--border);background:var(--panel);padding:16px;margin:18px 0 24px;min-width:0}
+.currency-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.currency-heading h2{border:0;margin:0;padding:0;font-size:23px}.currency-heading>a{font-size:13px;white-space:nowrap}
+.currency-form{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);column-gap:16px;row-gap:8px}.currency-form label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:13px;font-weight:600}
+.currency-form input,.currency-form select{width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:2px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;font-size:15px}.currency-form select:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.currency-pair{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:end}.currency-form button{border:1px solid var(--border);border-radius:2px;background:var(--bg);color:var(--link);min-height:44px;font:inherit}.currency-form button:hover{border-color:var(--link)}.currency-form button:disabled{opacity:.6;cursor:wait}.currency-swap{font-size:24px!important;padding:0}
+.currency-hint,.currency-error,.currency-result,.currency-footer{grid-column:1/-1}.currency-hint{margin:0;color:var(--muted);font-size:12px}.currency-error{margin:0;color:var(--ink);font-size:13px;font-weight:600}
+.currency-result{border-top:1px solid var(--subtle);padding-top:12px;margin-top:4px;overflow-wrap:anywhere}.currency-result output{display:block;font-size:24px;font-weight:600;line-height:1.4}.currency-result p{font-size:13px;color:var(--muted);margin:3px 0 0}
+.currency-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}.currency-footer p{font-size:12px;margin:0;color:var(--muted)}.currency-refresh{flex-shrink:0;padding:6px 12px;font-size:13px!important}
+@media(max-width:700px){.currency-form{grid-template-columns:1fr}.currency-widget{padding:12px}.currency-result output{font-size:21px}.currency-footer{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(max-width:380px){.currency-pair{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:5px}.currency-heading{align-items:flex-start}.currency-heading h2{font-size:21px}.currency-form select{font-size:13px;padding:7px 4px}}

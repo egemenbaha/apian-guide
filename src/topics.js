@@ -27,6 +27,7 @@ export const topics = [
   { id: 'yemek-mekanlari', title: 'Münih’teki Türk yemek mekanları', group: 'Çevre rehberi', sections: ['Ev yemekleri', 'Pilav, pide ve çorba', 'Arkadaşlarla kahvaltı', 'Döner'], questionIds: [[157], [158], [159], [160]] },
   { id: 'eglence', title: 'Dream-Bowl ve eğlence', group: 'Çevre rehberi', sections: ['Bowling ve rezervasyon', 'Bilardo, minigolf ve diğer oyunlar'], questionIds: [[73], [74]] },
   { id: 'bankalar', title: 'Bankalar, ATM ve nakit', group: 'Çevre rehberi', sections: ['ATM mi, market mi?', 'Kreissparkasse München Starnberg Ebersberg', 'Stadtsparkasse München', 'VR-Bank ve Volksbank/Raiffeisenbank', 'Münchner Bank', 'Deutsche Bank', 'Commerzbank', 'HypoVereinsbank / UniCredit', 'Postbank', 'comdirect', 'ING', 'DKB', 'N26', 'Revolut', 'Türkiye banka kartları', 'dm’de 200 €’ya kadar nakit çekme', 'TEB / CEPTETEB ve Deutsche Bank'], questionIds: [[75], [76], [77], [78], [79], [80], [81], [82], [83], [84], [85], [86], [87], [88], [89], [92], [93]] },
+  { id: 'doviz', title: 'Döviz çevirici', group: 'Çevre rehberi', sections: ['EUR, TL, USD, CHF ve GBP'], questionIds: [[166]], currencyConverter: true },
   { id: 'bozuk-para', title: 'Çamaşırhane için bozuk para', group: 'Çevre rehberi', sections: ['Dream-Bowl Palace’ta bozuk para makinesi', 'Az miktarda bozuk para ve alternatifler'], questionIds: [[90], [91]] },
   { id: 'tatiller', title: 'Resmî tatiller', group: 'Çevre rehberi', sections: ['2026 sonu: Noel ve yılbaşı', '2027 resmî tatil takvimi'], questionIds: [[95], [96]] }
 ];

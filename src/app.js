@@ -9,6 +9,7 @@ import { renderCorrection, topicSuggestionUrl } from './corrections.js';
 import { mountSearch } from './search-ui.js';
 import { renderHolidayCalendar, berlinDate, shiftMonth } from './holidays.js';
 import { startAnalytics } from './analytics.js';
+import { currencyWidget, mountCurrency } from './currency.js';
 const analytics = startAnalytics(umamiWebsiteId);
 const memorial = document.querySelector('.memorial-banner');
 if (memorial) {
@@ -46,6 +47,7 @@ function home() {
   document.title = 'Apian Wiki — Apian’da yaşam rehberi';
   content.innerHTML = `<h1>Ana sayfa</h1>${tabs('Ana sayfa')}<p class="site-subtitle">Apian Wiki, Apian’da yaşam rehberi.</p>
   <section class="welcome" aria-labelledby="welcome-title"><h2 id="welcome-title"><strong>Apian Wiki</strong>’ye hoş geldiniz</h2><p>Apian sakinleri ve yeni taşınacak Türk öğrenciler için bilgi rehberi.</p><p class="welcome-meta">Apian 1 · Apian 2 · <a href="#konular">${topics.length} konu başlığı</a> · <a href="#acik-sorular">Açık sorular ve öneriler</a></p></section>
+  ${currencyWidget()}
   ${renderHolidayCalendar()}
   <section id="konular" class="directory"><h2>Rehber konuları</h2><div class="portal-grid">${groups.map(group => `<section class="topic-group" data-group="${escapeHtml(group)}"><h3>${group}</h3><ul>${topics.filter(topic => topic.group === group).map(card).join('')}</ul></section>`).join('')}</div></section>
   ${forumEnabled === true ? '<section id="topluluk" class="about"><h2>Topluluk forumu</h2><p>Rehbere katkı sunmak, bilgi paylaşmak veya bir konuyu birlikte değerlendirmek için <a href="/forum/index.php?title=Talk:Forum">Apian Wiki forumuna katıl</a>. Konu açmak ve yanıt yazmak için giriş yapman gerekiyor.</p></section>' : ''}
@@ -98,7 +100,7 @@ function renderSection(topic, sectionIndex) {
   if (!ids.length) return '<p>İptal başvurunu ve üyeliğinin sona ereceği tarihi gösteren yazılı teyidi sakla. <a href="#abonelikler/soru-56">Üyelik iptali yanıtına git.</a></p>';
   const answers = ids.map(id => {
     const question = questionsById.get(id);
-    return `<article class="faq-answer" id="soru-${id}"><h3>${escapeHtml(question.question)}</h3>${renderAnswer(question.answer, { checklistPrefix: topic.checklist ? `soru-${id}` : '' })}${renderCorrection(topic.id, question)}</article>`;
+    return `<article class="faq-answer" id="soru-${id}"><h3>${escapeHtml(question.question)}</h3>${topic.currencyConverter ? currencyWidget() : ''}${renderAnswer(question.answer, { checklistPrefix: topic.checklist ? `soru-${id}` : '' })}${renderCorrection(topic.id, question)}</article>`;
   }).join('');
   return answers;
 }
@@ -120,6 +122,7 @@ function render() {
   if (currentTopic !== route) {
     topic ? article(topic) : home();
     if (topic?.checklist) mountChecklist(content);
+    mountCurrency(content);
     currentTopic = route;
     analytics?.view(topic);
     window.scrollTo(0, 0);

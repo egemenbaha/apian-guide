@@ -428,6 +428,8 @@ Evet, **DKB uygulamasındaki Cash im Shop** ile katılımcı mağazalarda nakit 
 
 Kartın yurt dışı kullanıma açıksa ve ATM ilgili **Visa/Mastercard ağını** destekliyorsa çekim yapabilirsin. Örneğin İş Bankası, yurt dışında bu ağların ATM’lerinden yerel para biriminde çekimi açıklıyor. Buradaki Sparkasse veya Cash Group etiketi Türk kartın için otomatik ücretsiz çekim sağlamaz. **Kartı veren bankanın komisyonu, kur dönüşümü ve ATM’nin göstereceği ek ücret** ayrı kalemler olabilir; onaylamadan önce tutarı kontrol et. Banka kartıyla çekimi kredi kartından nakit avansla karıştırma. Nakit yatırmak istiyorsan kartın bankasından Almanya’da desteklenen kanalı sor; para çekebilen bir ATM’nin Türkiye’deki hesabına nakit kabul edeceğini varsayma. [İş Bankası yurt dışında kart kullanımı](https://www.isbank.com.tr/yurt-disinda-bankacilik-islemleri) · [İş Bankası güncel ücretleri](https://www.isbank.com.tr/urun-ve-hizmet-ucretleri) · [Garanti BBVA kart ve ATM açıklamaları](https://www.garantibbva.com.tr/sikca-sorulan-sorular/dijital-bankacilik)
 
+Yaklaşık bütçe hesabı için [EUR, TL, USD, CHF ve GBP döviz çeviriciyi](https://apianwiki.space/#doviz/soru-166) kullanabilirsin.
+
 ### 90. Çamaşırhane için banknotu bozuk paraya nerede çevirebilirim?
 
 **Dream-Bowl Palace’taki bozuk para makinesini kullanabilirsin.** Yurda yakın, **Apianstraße 9** adresinde. Makineyi bulamazsan görevliye **“Wo ist der Geldwechselautomat?”** diye sorabilirsin. [Apian’dan yürüyüş rotası](https://www.google.com/maps/dir/?api=1&origin=Apianstrasse+7+85774+Unterfoehring&destination=Dream+Bowl+Palace+Apianstrasse+9+85774+Unterfoehring&travelmode=walking)
@@ -1154,6 +1156,14 @@ Yer teklifi genellikle kira başlangıcından **3–8 hafta önce e-postayla** g
 **Telefona bildirim almak için:** Ücretsiz **NINA** uygulamasında Unterföhring ve München’i takip edeceğin yerlere ekle; uygulama bildirimlerine izin ver. Uygulama Android ve iPhone’da kullanılabiliyor. [BBK’nin NINA bilgileri ve indirme bağlantıları](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html)
 
 **Acil yardım gerekiyorsa:** Uyarı gelmesini bekleme; hayati tehlike veya yangında **112**, acil polis müdahalesinde **110**. [Acil yardım numaraları](https://apianwiki.space/#acil-yardim/soru-104)
+
+### 166. Frankfurter ile EUR, TL, USD, CHF ve GBP nasıl çevrilir?
+
+**Tutarı gir, elindeki ve çevirmek istediğin para birimini seç.** Euro (EUR), Türk lirası (TRY/TL), ABD doları (USD), İsviçre frangı (CHF) ve İngiliz sterlini (GBP) arasında hesap yapabilirsin. Ortadaki ok düğmesi iki para biriminin yerini değiştirir.
+
+Kurlar [Frankfurter](https://frankfurter.dev/de/) üzerinden **Avrupa Merkez Bankası (ECB)** kaynağından alınır. Sonucun yanında kullanılan **kur tarihi** görünür. Bunlar anlık alış/satış fiyatları değil, referans kurlardır; hafta sonu ve tatil günlerinde son yayımlanan tarih görünebilir. [ECB referans kurları](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html)
+
+**Bütçe hesabı için kullanabilirsin; banka veya kartın aynı kurdan işlem yapacağını varsayma.** Kur farkı ve komisyonları işlem ekranından kontrol et. Girdiğin tutar tarayıcında hesaplanır; kur servisine gönderilmez. [Türkiye banka kartları ve ücretler](https://apianwiki.space/#bankalar/soru-89)
 
 <a id="acik-sorular"></a>
 
