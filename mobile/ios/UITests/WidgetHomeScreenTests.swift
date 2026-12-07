@@ -69,14 +69,18 @@ final class WidgetHomeScreenTests: XCTestCase {
     }
 
     private func addWidget(medium: Bool = false) throws {
-        // New simulator installs can land on the second Home Screen page.
-        var icon = home.icons.matching(identifier: "Apian Wiki").firstMatch
-        for _ in 0..<3 where !icon.isHittable { home.swipeLeft(); icon = home.icons.matching(identifier: "Apian Wiki").firstMatch }
-        XCTAssertTrue(icon.waitForExistence(timeout: 15))
-        icon.press(forDuration: 1.5)
-        capture("gallery-01-app-menu")
-        try tap(label: "Edit Home Screen")
-        if home.buttons["Edit"].waitForExistence(timeout: 5) { home.buttons["Edit"].tap() }
+        // Home returns to page one. Use the less crowded second page and its empty
+        // strip above Search; fresh installs may not have a hittable app icon yet.
+        XCUIDevice.shared.press(.home)
+        home.swipeLeft()
+        let secondPage = NSPredicate { _, _ in
+            (self.home.pageIndicators["Page control"].value as? String ?? "").hasPrefix("Page 2")
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: secondPage, object: nil)], timeout: 15), .completed)
+        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78)).press(forDuration: 1.5)
+        XCTAssertTrue(home.buttons["Edit"].waitForExistence(timeout: 15))
+        capture("gallery-01-edit-mode")
+        home.buttons["Edit"].tap()
         capture("gallery-02-edit-menu")
         try tap(label: "Add Widget")
         let search = home.searchFields["Search Widgets"]
