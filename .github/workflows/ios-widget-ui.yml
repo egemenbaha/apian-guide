@@ -54,6 +54,9 @@ jobs:
           cp /tmp/apian-simulators.json /tmp/apian-widget-evidence/
           cp /tmp/apian-widget-home.log /tmp/apian-widget-evidence/ || true
           xcrun simctl io "$APIAN_SIMULATOR" screenshot /tmp/apian-widget-evidence/final-home-screen.png || true
+          xcrun simctl ui "$APIAN_SIMULATOR" appearance dark || true
+          sleep 3
+          xcrun simctl io "$APIAN_SIMULATOR" screenshot /tmp/apian-widget-evidence/final-home-screen-dark.png || true
           if [ -d /tmp/apian-widget-home.xcresult ]; then
             xcrun xcresulttool export attachments --path /tmp/apian-widget-home.xcresult --output-path /tmp/apian-widget-evidence/attachments
             ditto -c -k --sequesterRsrc --keepParent /tmp/apian-widget-home.xcresult /tmp/apian-widget-evidence/apian-widget-home.xcresult.zip

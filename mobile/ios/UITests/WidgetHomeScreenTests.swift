@@ -72,7 +72,7 @@ final class WidgetHomeScreenTests: XCTestCase {
         if home.buttons["Edit"].waitForExistence(timeout: 5) { home.buttons["Edit"].tap() }
         capture("gallery-02-edit-menu")
         try tap(label: "Add Widget")
-        let search = home.searchFields.firstMatch
+        let search = home.searchFields["Search Widgets"]
         XCTAssertTrue(search.waitForExistence(timeout: 15))
         search.tap(); search.typeText("Apian")
         capture("gallery-03-search")
