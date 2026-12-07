@@ -47,8 +47,22 @@ jobs:
           -derivedDataPath /tmp/apian-ios CODE_SIGNING_ALLOWED=NO build
       - name: Package simulator application
         run: ditto -c -k --sequesterRsrc --keepParent /tmp/apian-ios/Build/Products/Debug-iphonesimulator/ApianWiki.app /tmp/ApianWiki-simulator.zip
+      - name: Launch app in iPhone Simulator and capture both appearances
+        run: |
+          device=$(xcrun simctl list devices available --json | python3 -c 'import json,sys; print(next(d["udid"] for runtime,devices in json.load(sys.stdin)["devices"].items() if "iOS" in runtime for d in devices if d["name"].startswith("iPhone")))')
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" /tmp/apian-ios/Build/Products/Debug-iphonesimulator/ApianWiki.app
+          xcrun simctl launch "$device" space.apianwiki.mobile
+          sleep 10
+          xcrun simctl io "$device" screenshot /tmp/apian-iphone-light.png
+          xcrun simctl ui "$device" appearance dark
+          sleep 2
+          xcrun simctl io "$device" screenshot /tmp/apian-iphone-dark.png
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: apian-wiki-ios-simulator
-          path: /tmp/ApianWiki-simulator.zip
+          path: |
+            /tmp/ApianWiki-simulator.zip
+            /tmp/apian-iphone-*.png
           retention-days: 14
