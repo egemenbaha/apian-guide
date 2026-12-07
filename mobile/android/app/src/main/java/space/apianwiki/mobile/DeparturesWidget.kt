@@ -68,7 +68,15 @@ class DeparturesWidget : AppWidgetProvider() {
             val refresh = Intent(context, DeparturesWidget::class.java).setAction(REFRESH).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
             views.setOnClickPendingIntent(R.id.refresh, PendingIntent.getBroadcast(context, id, refresh, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
             views.removeAllViews(R.id.departure_rows)
-            val rows = board?.upcoming(now)?.take(3).orEmpty()
+            val height = AppWidgetManager.getInstance(context).getAppWidgetOptions(id)
+                .getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 240)
+            val fontScale = context.resources.configuration.fontScale
+            val rowCount = when {
+                fontScale >= 1.6f -> 1
+                height in 1..229 || fontScale >= 1.25f -> 2
+                else -> 3
+            }
+            val rows = board?.upcoming(now)?.take(rowCount).orEmpty()
             rows.forEach { departure ->
                 val row = RemoteViews(context.packageName, R.layout.departure_row)
                 row.setTextViewText(R.id.line, departure.line)

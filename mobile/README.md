@@ -2,7 +2,7 @@
 
 Gerçek ana ekran widget’ları: **iOS 17+ için SwiftUI / WidgetKit**, **Android 8+ için Kotlin / RemoteViews / WorkManager**. Web sitesinden bağımsız, küçük birer yerel uygulama. Mevcut web tasarımı ve sefer panosu değişmez.
 
-Her widget için Apianstraße, Fritz-Meyer-Weg veya Johanneskirchen Bahnhof seçilebilir. iPhone’da küçük boyda iki, orta boyda üç; Android’de üç sefer görünür. Dokununca aynı durağın ayrıntıları uygulamada açılır. Birden fazla widget farklı durakları gösterebilir. Koyu görünüm telefonun ayarını izler.
+Her widget için Apianstraße, Fritz-Meyer-Weg veya Johanneskirchen Bahnhof seçilebilir. iPhone’da küçük boyda iki, orta boyda üç; Android’de normal boyda üç sefer görünür. Android’de kısa widget veya büyük sistem yazısı seçilirse taşmayı önlemek için satır sayısı azalır. Dokununca aynı durağın ayrıntıları uygulamada açılır. Birden fazla widget farklı durakları gösterebilir. Koyu görünüm telefonun ayarını izler.
 
 ## Telefona kurulum
 
@@ -59,5 +59,7 @@ xcodebuild -project mobile/ios/ApianWiki.xcodeproj -scheme ApianWiki \
 Xcode projesi repoda hazırdır; hedefleri değiştirirken XcodeGen ile `xcodegen generate --spec mobile/ios/project.yml` komutuyla yeniden üret. Yalnız Command Line Tools kurulu bir Mac’te WidgetKit/iOS SDK ve XCTest bulunmaz; tam Xcode gerekir. CI, Android test/lint/APK ve Swift test/iOS Simulator derlemelerini çalıştırır.
 
 Zaman testleri gece yarısı, yaz/kış saati, telefonun başka saat diliminde olması, tam 60 dakika, iptal ve eski veri durumlarını kapsar. Cihaz kontrolünde: üç durağı seç; farklı duraklı iki widget ekle; yenile; bağlantıyı kapat; açık/koyu görünümü ve büyük yazıyı dene; widget’a dokunarak aynı durak ayrıntısına git; yeniden başlatma ve widget kaldırmayı dene. Derleme başarısı bu cihaz kontrollerinin yerine geçmez.
+
+Android’in `WidgetInstrumentedTest` testi, gerçek `AppWidgetHost` içinde iki bağımsız widget’ı açar; durak, satır sayısı, çalışan sayaç ve eski veri davranışını denetler. Bir test emülatörüne uygulama ve `assembleDebugAndroidTest` çıktısını yükledikten sonra `adb shell appwidget grantbind --package space.apianwiki.mobile --user 0` ile yalnız bu test için bağlama izni ver, ardından `adb shell am instrument -w space.apianwiki.mobile.test/androidx.test.runner.AndroidJUnitRunner` çalıştır. Büyük yazı kontrolünde font ölçeği 1.4 ve `-e expectedRows 2` kullanılabilir. Test ekranı gerçek sefer örneği iddiası taşımaz; belirlenmiş test verisi kullanılır ve bitince silinir.
 
 Kaynaklar: [Apple widget yapılandırma](https://developer.apple.com/documentation/widgetkit/making-a-configurable-widget), [Apple yenileme sınırları](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date), [Android widget güncellemeleri](https://developer.android.com/develop/ui/views/appwidgets/advanced).

@@ -24,6 +24,7 @@ class WidgetInstrumentedTest {
     @Test fun realHostRendersThreeRowsAndIndependentStops() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
+        val expectedRows = InstrumentationRegistry.getArguments().getString("expectedRows", "3").toInt()
         val now = System.currentTimeMillis()
         val preferences = context.getSharedPreferences("departure-boards", 0)
         // Deterministic UI fixtures stay in the test APK and never appear in a production response.
@@ -47,7 +48,7 @@ class WidgetInstrumentedTest {
             assertEquals(Stop.APIAN, WidgetSettings.stop(context, ids[0]))
             assertEquals(Stop.FRITZ, WidgetSettings.stop(context, ids[1]))
             activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            var timer: Chronometer? = null
+            var firstWidget: android.appwidget.AppWidgetHostView? = null
             instrumentation.runOnMainSync {
                 host.startListening()
                 val frame = FrameLayout(activity!!)
@@ -61,16 +62,21 @@ class WidgetInstrumentedTest {
                     })
                     assertEquals(WidgetSettings.stop(context, id).label, view.findViewById<TextView>(R.id.stop_name).text.toString())
                     val rows = view.findViewById<android.widget.LinearLayout>(R.id.departure_rows)
-                    assertEquals(3, rows.childCount)
-                    if (index == 0) timer = rows.getChildAt(0).findViewById(R.id.countdown)
+                    assertEquals(expectedRows, rows.childCount)
+                    if (index == 0) firstWidget = view
                 }
                 activity!!.setContentView(frame)
             }
             instrumentation.waitForIdleSync()
             var before = ""
-            instrumentation.runOnMainSync { before = timer!!.text.toString() }
+            instrumentation.runOnMainSync { before = firstWidget!!.findViewById<Chronometer>(R.id.countdown).text.toString() }
             Thread.sleep(1500)
-            instrumentation.runOnMainSync { assertNotEquals("System timer should continue without another network response", before, timer!!.text.toString()) }
+            instrumentation.runOnMainSync {
+                // A background RemoteViews reapply can replace the original row instance.
+                val timer = firstWidget!!.findViewById<Chronometer>(R.id.countdown)
+                assertTrue("Widget timer must be attached and visible", timer.isShown)
+                assertNotEquals("System timer should continue without another network response", before, timer.text.toString())
+            }
             val screenshot = instrumentation.uiAutomation.takeScreenshot()
             val output = File(context.getExternalFilesDir(null), "widget-host.png")
             output.outputStream().use { screenshot.compress(Bitmap.CompressFormat.PNG, 100, it) }
