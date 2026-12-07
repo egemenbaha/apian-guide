@@ -59,7 +59,8 @@ jobs:
           xcrun simctl io "$APIAN_SIMULATOR" screenshot /tmp/apian-widget-evidence/final-home-screen-dark.png || true
           if [ -d /tmp/apian-widget-home.xcresult ]; then
             xcrun xcresulttool export attachments --path /tmp/apian-widget-home.xcresult --output-path /tmp/apian-widget-evidence/attachments
-            ditto -c -k --sequesterRsrc --keepParent /tmp/apian-widget-home.xcresult /tmp/apian-widget-evidence/apian-widget-home.xcresult.zip
+            xcrun xcresulttool get test-results summary --path /tmp/apian-widget-home.xcresult > /tmp/apian-widget-evidence/test-summary.json
+            ditto -c -k --sequesterRsrc --keepParent /tmp/apian-widget-home.xcresult /tmp/apian-widget-home.xcresult.zip
           fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
@@ -67,3 +68,9 @@ jobs:
           name: iphone-home-screen-widget
           path: /tmp/apian-widget-evidence
           retention-days: 14
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: iphone-widget-xctest-report
+          path: /tmp/apian-widget-home.xcresult.zip
+          retention-days: 7

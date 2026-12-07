@@ -59,9 +59,16 @@ final class WidgetHomeScreenTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         XCTAssertTrue(home.wait(for: .runningForeground, timeout: 15))
         capture("06-home-widget-after-app-return")
+
+        try addWidget(medium: true)
+        XCTAssertTrue(identified("widget.departure.2").waitForExistence(timeout: 60), "The medium widget must show a third departure")
+        let configuredStops = home.descendants(matching: .any).matching(identifier: "widget.stop").allElementsBoundByIndex.map(\.label)
+        XCTAssertTrue(configuredStops.contains("Apianstraße"))
+        XCTAssertTrue(configuredStops.contains("Johanneskirchen Bahnhof"), "Adding another widget must preserve the first widget's stop")
+        capture("07-small-and-medium-home-widgets")
     }
 
-    private func addWidget() throws {
+    private func addWidget(medium: Bool = false) throws {
         // New simulator installs can land on the second Home Screen page.
         var icon = home.icons.matching(identifier: "Apian Wiki").firstMatch
         for _ in 0..<3 where !icon.isHittable { home.swipeLeft(); icon = home.icons.matching(identifier: "Apian Wiki").firstMatch }
@@ -78,6 +85,14 @@ final class WidgetHomeScreenTests: XCTestCase {
         capture("gallery-03-search")
         try tap(label: "Apian Wiki")
         capture("gallery-04-size-selection")
+        if medium {
+            // The gallery's preview area pages horizontally between the supported sizes.
+            let start = home.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.6))
+            let end = home.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.6))
+            start.press(forDuration: 0.1, thenDragTo: end)
+            XCTAssertTrue(home.pageIndicators.matching(NSPredicate(format: "value == %@", "page 2 of 2")).firstMatch.waitForExistence(timeout: 10))
+            capture("gallery-medium-size")
+        }
         try tap(label: "Add Widget")
         if home.buttons["Done"].waitForExistence(timeout: 10) { home.buttons["Done"].tap() }
         capture("gallery-05-added")
@@ -104,7 +119,8 @@ final class WidgetHomeScreenTests: XCTestCase {
     private func identified(_ id: String) -> XCUIElement { home.descendants(matching: .any).matching(identifier: id).firstMatch }
 
     private func tap(label: String) throws {
-        let query = home.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label))
+        let pattern = "\\s*" + NSRegularExpression.escapedPattern(for: label) + "\\s*"
+        let query = home.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", pattern))
         let visible = NSPredicate { _, _ in query.allElementsBoundByIndex.contains { $0.isHittable } }
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: visible, object: nil)], timeout: 15), .completed, "Missing system control: \(label)\n\(home.debugDescription)")
         try XCTUnwrap(query.allElementsBoundByIndex.first { $0.isHittable }).tap()
@@ -113,8 +129,10 @@ final class WidgetHomeScreenTests: XCTestCase {
     private func capture(_ name: String) {
         let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         screenshot.name = name; screenshot.lifetime = .keepAlways; add(screenshot)
-        let tree = XCTAttachment(string: "SPRINGBOARD\n\(home.debugDescription)\nAPP\n\(app.debugDescription)")
+        let hierarchy = home.debugDescription
+        let foregroundApp = app.state == .runningForeground ? "\nAPP\n\(app.debugDescription)" : ""
+        let tree = XCTAttachment(string: "SPRINGBOARD\n\(hierarchy)\(foregroundApp)")
         tree.name = name + "-accessibility"; tree.lifetime = .keepAlways; add(tree)
-        print("WIDGET-CHECKPOINT: \(name)\n\(home.debugDescription)")
+        print("WIDGET-CHECKPOINT: \(name)\n\(hierarchy)")
     }
 }

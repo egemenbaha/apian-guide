@@ -22,7 +22,7 @@ GitHub çıktısı **iOS Simulator içindir; iPhone’a yüklenebilen IPA değil
 
 ## Yenileme ve sayaçlar
 
-- `↻` yeni veri ister; aynı durak için 45 saniyelik başarılı sonuç tekrar kullanılabilir. Widget’ta son başarılı güncelleme saati bulunur. Android ayrıca verinin yaşını akan sayaçla gösterir.
+- `↻` yeni veri ister. iPhone widget’ında elle yenileme, kısa süreli önbelleği atlar; beş saniye içindeki tekrarlayan dokunuşlar aynı yanıtı kullanabilir. Android’de aynı durak için 45 saniyelik başarılı sonuç tekrar kullanılabilir. Widget’ta son başarılı güncelleme saati bulunur. Android ayrıca verinin yaşını akan sayaçla gösterir.
 - Sistem sayaçları uygulama açık olmadan çalışır. `5:20:00` = 5 saat 20 dakika; sayaç **yeni gecikme verisi geldiği anlamına gelmez**. Android’de eksi değer, gösterilen kalkış saatinin geçtiğini belirtir. Uygulama içindeki süreler `1 sa`, `5 sa 20 dk` biçimindedir.
 - iOS 15 dakika sonrası için yeni veri ister; WidgetKit bütçesi nedeniyle daha geç yenileyebilir. Yerel timeline kayıtları geçen seferleri çıkarır, beş dakika sonra eski veri uyarısı, 30 dakika sonra yenile mesajı gösterir. Timeline geçişlerini de işletim sistemi zamanlar.
 - Android WorkManager yaklaşık 15 dakikalık dönemle çalışır; Doze, pil tasarrufu ve üretici ayarları bunu geciktirebilir. Ekran yeniden çizildiğinde beş dakikayı geçmiş veri işaretlenir, 30 dakikayı geçmiş veri gizlenir. Yeniden çizim ertelenirse kalan süreler negatif olabilir; sürekli görünen veri yaşı ve `−: saati geçti` açıklaması bu durumu belirtir. Kesin alarm veya sürekli arka plan servisi kullanılmaz.
@@ -56,7 +56,7 @@ xcodebuild -project mobile/ios/ApianWiki.xcodeproj -scheme ApianWiki \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-Xcode projesi repoda hazırdır; hedefleri değiştirirken XcodeGen ile `xcodegen generate --spec mobile/ios/project.yml` komutuyla yeniden üret. Yalnız Command Line Tools kurulu bir Mac’te WidgetKit/iOS SDK ve XCTest bulunmaz; tam Xcode gerekir. CI, Android test/lint/APK ve Swift test/iOS Simulator derlemelerini çalıştırır.
+Xcode projesi repoda hazırdır; hedefleri değiştirirken XcodeGen ile `xcodegen generate --spec mobile/ios/project.yml` komutuyla yeniden üret. Yalnız Command Line Tools kurulu bir Mac’te WidgetKit/iOS SDK ve XCTest bulunmaz; tam Xcode gerekir. CI, Android test/lint/APK ve Swift test/iOS Simulator derlemelerini çalıştırır. Ayrıca `iPhone Home Screen widget` iş akışı, gerçek iOS ana ekranında Widget Ekle galerisinden widget kurar; üç durağı, yenilemeyi ve aynı durağa açılan bağlantıyı denetler. Ekran görüntüleri, erişilebilirlik ağacı ve XCTest raporu `iphone-home-screen-widget` çıktısına kaydedilir. Galeri önizlemesi testin başarı ölçütü değildir; ana ekranda gerçek ağ yanıtının görünmesi gerekir. Bu ağ testi MVV erişimine de bağlıdır.
 
 Zaman testleri gece yarısı, yaz/kış saati, telefonun başka saat diliminde olması, tam 60 dakika, iptal ve eski veri durumlarını kapsar. Cihaz kontrolünde: üç durağı seç; farklı duraklı iki widget ekle; yenile; bağlantıyı kapat; açık/koyu görünümü ve büyük yazıyı dene; widget’a dokunarak aynı durak ayrıntısına git; yeniden başlatma ve widget kaldırmayı dene. Derleme başarısı bu cihaz kontrollerinin yerine geçmez.
 
