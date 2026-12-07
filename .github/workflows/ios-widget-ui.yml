@@ -53,6 +53,7 @@ jobs:
           mkdir -p /tmp/apian-widget-evidence
           cp /tmp/apian-simulators.json /tmp/apian-widget-evidence/
           cp /tmp/apian-widget-home.log /tmp/apian-widget-evidence/ || true
+          xcrun simctl spawn "$APIAN_SIMULATOR" log show --last 15m --style compact --predicate 'process == "DeparturesWidget" OR eventMessage CONTAINS[c] "space.apianwiki.mobile.departures"' > /tmp/apian-widget-evidence/widget-runtime.log 2>&1 || true
           xcrun simctl io "$APIAN_SIMULATOR" screenshot /tmp/apian-widget-evidence/final-home-screen.png || true
           xcrun simctl ui "$APIAN_SIMULATOR" appearance dark || true
           sleep 3
