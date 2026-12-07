@@ -34,7 +34,7 @@ final class WidgetHomeScreenTests: XCTestCase {
         XCTAssertTrue(updated.waitForExistence(timeout: 10))
         let previousUpdate = updated.value as? String ?? updated.label
         // The production client coalesces taps within five seconds.
-        Thread.sleep(6)
+        Thread.sleep(forTimeInterval: 6)
         identified("widget.refresh").tap()
         XCTAssertTrue(home.wait(for: .runningForeground, timeout: 5), "Refresh must not open the containing app")
         let refreshCompleted = NSPredicate { _, _ in
