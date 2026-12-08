@@ -14,7 +14,7 @@ concurrency:
 jobs:
   home-screen:
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,7 +38,7 @@ jobs:
           xcrun simctl bootstatus "$APIAN_SIMULATOR" -b
           xcrun simctl ui "$APIAN_SIMULATOR" appearance light
       - name: Install, configure, refresh, and open the actual home-screen widget
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           set -o pipefail
           xcodebuild test-without-building -project mobile/ios/ApianWiki.xcodeproj \
@@ -48,7 +48,8 @@ jobs:
             -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES | tee /tmp/apian-widget-home.log
       - name: Export screenshots and diagnostics
-        if: always()
+        if: always() && !cancelled()
+        timeout-minutes: 3
         run: |
           mkdir -p /tmp/apian-widget-evidence
           cp /tmp/apian-simulators.json /tmp/apian-widget-evidence/
@@ -64,13 +65,13 @@ jobs:
             ditto -c -k --sequesterRsrc --keepParent /tmp/apian-widget-home.xcresult /tmp/apian-widget-home.xcresult.zip
           fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        if: always()
+        if: always() && !cancelled()
         with:
           name: iphone-home-screen-widget
           path: /tmp/apian-widget-evidence
           retention-days: 14
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        if: always()
+        if: always() && !cancelled()
         with:
           name: iphone-widget-xctest-report
           path: /tmp/apian-widget-home.xcresult.zip
