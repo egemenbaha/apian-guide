@@ -19,15 +19,15 @@ final class WidgetHomeScreenTests: XCTestCase {
         try addWidget()
         let stop = identified("widget.stop")
         XCTAssertTrue(stop.waitForExistence(timeout: 60), "The installed home-screen widget must expose its stop")
-        XCTAssertEqual(stop.label, "Apianstraße")
-        XCTAssertTrue(identified("widget.departure.0").waitForExistence(timeout: 60), "The widget must load actual departures")
-        XCTAssertTrue(identified("widget.departure.1").exists)
-        XCTAssertFalse(identified("widget.departure.2").exists, "The small widget contains two rows")
         let liveSnapshot = NSPredicate { _, _ in
             let current = self.identified("widget.updated")
             return current.exists && (current.value as? String ?? current.label).contains("Münih saati")
         }
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: liveSnapshot, object: nil)], timeout: 60), .completed, "The installed widget must leave its gallery preview")
+        XCTAssertEqual(stop.label, "Apianstraße")
+        XCTAssertTrue(identified("widget.departure.0").exists, "The widget must load actual departures")
+        XCTAssertTrue(identified("widget.departure.1").exists)
+        XCTAssertFalse(identified("widget.departure.2").exists, "The small widget contains two rows")
         capture("01-small-home-widget")
 
         let updated = identified("widget.updated")
@@ -39,7 +39,8 @@ final class WidgetHomeScreenTests: XCTestCase {
         XCTAssertTrue(home.wait(for: .runningForeground, timeout: 5), "Refresh must not open the containing app")
         let refreshCompleted = NSPredicate { _, _ in
             let current = self.identified("widget.updated")
-            return current.exists && (current.value as? String ?? current.label) != previousUpdate
+            let timestamp = current.value as? String ?? current.label
+            return current.exists && timestamp.contains("Münih saati") && timestamp != previousUpdate
         }
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: refreshCompleted, object: nil)], timeout: 60), .completed, "Refresh must advance the successful data timestamp")
         capture("02-refreshed-home-widget")
@@ -61,6 +62,11 @@ final class WidgetHomeScreenTests: XCTestCase {
         capture("06-home-widget-after-app-return")
 
         try addWidget(medium: true)
+        let bothStopsLoaded = NSPredicate { _, _ in
+            let stops = self.home.descendants(matching: .any).matching(identifier: "widget.stop").allElementsBoundByIndex.map(\.label)
+            return stops.contains("Apianstraße") && stops.contains("Johanneskirchen Bahnhof")
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: bothStopsLoaded, object: nil)], timeout: 60), .completed)
         XCTAssertTrue(identified("widget.departure.2").waitForExistence(timeout: 60), "The medium widget must show a third departure")
         let configuredStops = home.descendants(matching: .any).matching(identifier: "widget.stop").allElementsBoundByIndex.map(\.label)
         XCTAssertTrue(configuredStops.contains("Apianstraße"))
