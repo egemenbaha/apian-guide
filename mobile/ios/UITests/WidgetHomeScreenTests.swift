@@ -109,11 +109,15 @@ final class WidgetHomeScreenTests: XCTestCase {
     }
 
     private func configure(stop name: String) throws {
+        let currentStop = identified("widget.stop").label
         identified("widget.stop").press(forDuration: 1.5)
         capture("configuration-\(name)-menu")
         try tap(label: "Edit Widget")
+        // The system loads App Intent configuration UI lazily on a fresh simulator.
+        let selector = home.buttons[currentStop].firstMatch
+        XCTAssertTrue(selector.waitForExistence(timeout: 60), "The system stop selector must finish loading")
         capture("configuration-\(name)-card")
-        try tap(label: "Durak")
+        selector.tap()
         capture("configuration-\(name)-options")
         try tap(label: name)
         // Dismiss the configuration card by tapping the Home Screen outside it.
