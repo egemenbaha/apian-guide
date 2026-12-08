@@ -53,7 +53,7 @@ iOS için Xcode 15+ (iOS 17 SDK) ve Swift 5.9+:
 ```sh
 swift test --package-path mobile/ios/Packages/ApianTransit
 xcodebuild -project mobile/ios/ApianWiki.xcodeproj -scheme ApianWiki \
-  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+  -destination 'generic/platform=iOS Simulator' CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES build
 ```
 
 Xcode projesi repoda hazırdır; hedefleri değiştirirken XcodeGen ile `xcodegen generate --spec mobile/ios/project.yml` komutuyla yeniden üret. Yalnız Command Line Tools kurulu bir Mac’te WidgetKit/iOS SDK ve XCTest bulunmaz; tam Xcode gerekir. CI, Android test/lint/APK ve Swift test/iOS Simulator derlemelerini çalıştırır. Ayrıca `iPhone Home Screen widget` iş akışı, gerçek iOS ana ekranında Widget Ekle galerisinden widget kurar; üç durağı, yenilemeyi ve aynı durağa açılan bağlantıyı denetler. Ekran görüntüleri, erişilebilirlik ağacı ve XCTest raporu `iphone-home-screen-widget` çıktısına kaydedilir. Galeri önizlemesi testin başarı ölçütü değildir; ana ekranda gerçek ağ yanıtının görünmesi gerekir. Bu ağ testi MVV erişimine de bağlıdır.

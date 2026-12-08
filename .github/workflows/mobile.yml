@@ -44,7 +44,7 @@ jobs:
         run: >-
           xcodebuild -project mobile/ios/ApianWiki.xcodeproj -scheme ApianWiki
           -configuration Debug -destination 'generic/platform=iOS Simulator'
-          -derivedDataPath /tmp/apian-ios CODE_SIGNING_ALLOWED=NO build
+          -derivedDataPath /tmp/apian-ios CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES build
       - name: Package simulator application
         run: ditto -c -k --sequesterRsrc --keepParent /tmp/apian-ios/Build/Products/Debug-iphonesimulator/ApianWiki.app /tmp/ApianWiki-simulator.zip
       - name: Launch app in iPhone Simulator and capture both appearances
