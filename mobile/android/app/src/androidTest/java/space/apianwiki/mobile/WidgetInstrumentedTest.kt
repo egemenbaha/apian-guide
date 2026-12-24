@@ -2,9 +2,11 @@ package space.apianwiki.mobile
 
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Bitmap
+import android.os.Build
 import android.view.Gravity
 import android.widget.Chronometer
 import android.widget.FrameLayout
@@ -21,6 +23,24 @@ import java.io.File
 /** Run on an emulator after `adb shell appwidget grantbind --package space.apianwiki.mobile --user 0`. */
 @RunWith(AndroidJUnit4::class)
 class WidgetInstrumentedTest {
+    @Test fun widgetPickerUsesSupportedFeatures() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val widget = ComponentName(context, DeparturesWidget::class.java)
+        val info = AppWidgetManager.getInstance(context).installedProviders.single { it.provider == widget }
+        assertEquals(ComponentName(context, WidgetConfigurationActivity::class.java), info.configure)
+        assertEquals(R.layout.departures_widget, info.initialLayout)
+        assertEquals(AppWidgetProviderInfo.RESIZE_BOTH, info.resizeMode)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            assertTrue(info.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_RECONFIGURABLE != 0)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            assertEquals(4, info.targetCellWidth)
+            assertEquals(3, info.targetCellHeight)
+            assertEquals(R.layout.departures_widget, info.previewLayout)
+            assertEquals(R.string.widget_description, info.descriptionRes)
+        }
+    }
+
     @Test fun realHostRendersThreeRowsAndIndependentStops() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
@@ -51,10 +71,11 @@ class WidgetInstrumentedTest {
             var firstWidget: android.appwidget.AppWidgetHostView? = null
             instrumentation.runOnMainSync {
                 host.startListening()
-                val frame = FrameLayout(activity!!)
+                val screen = checkNotNull(activity)
+                val frame = FrameLayout(screen)
                 ids.forEachIndexed { index, id ->
                     DeparturesWidget.render(context, id)
-                    val view = host.createView(activity, id, manager.getAppWidgetInfo(id))
+                    val view = host.createView(screen, id, manager.getAppWidgetInfo(id))
                     val density = context.resources.displayMetrics.density
                     frame.addView(view, FrameLayout.LayoutParams((340 * density).toInt(), (240 * density).toInt()).apply {
                         gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
@@ -65,7 +86,7 @@ class WidgetInstrumentedTest {
                     assertEquals(expectedRows, rows.childCount)
                     if (index == 0) firstWidget = view
                 }
-                activity!!.setContentView(frame)
+                screen.setContentView(frame)
             }
             instrumentation.waitForIdleSync()
             var before = ""

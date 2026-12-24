@@ -38,15 +38,19 @@ Konum, hesap, analiz veya reklam SDK’sı yoktur. Seçilen durak ve son alınan
 
 ## Geliştirme ve kontroller
 
-Android için JDK 17+, Android SDK 36 ve Build Tools 35.0.0:
+Android için JDK 17+, Android SDK 36 ve Build Tools 35.0.0 gerekir.
 
 ```sh
 cd mobile/android
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest
 # app/build/outputs/apk/debug/app-debug.apk
 ```
 
 SDK konumunu `ANDROID_HOME` veya git dışında tutulan `local.properties` ile belirt. Gradle wrapper sürümü ve SHA-256 sabittir. Android Studio’da `mobile/android` klasörü açılabilir.
+
+Android 8 ve 8.1 temel widget ayarlarını kullanır. Android 9 ve üzeri için durak değiştirme özelliği tanımlıdır. Bu seçeneğin görünmesi ana ekran uygulamasının desteğine bağlıdır. Android 12 ve üzeri için 4 × 3 hücre boyutu ve önizleme de tanımlıdır. Widget ayarlarını değiştirirken `res/xml`, `res/xml-v28` ve `res/xml-v31` altındaki `departures_widget_info.xml` dosyalarını birlikte kontrol et. `WidgetInstrumentedTest` çalıştığı Android sürümünde yüklenen ayarları denetler.
+
+Android’de durak seçimi ve sefer önbelleği cihazda kalır. Android 12 ve üzeri için `res/xml/data_extraction_rules.xml` bu verileri hem bulut yedeğinin hem cihazlar arası aktarımın dışında tutar.
 
 iOS için Xcode 15+ (iOS 17 SDK) ve Swift 5.9+:
 
